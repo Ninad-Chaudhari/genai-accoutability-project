@@ -1,0 +1,243 @@
+{
+  "dataset": {
+    "n_items": 53,
+    "circuits": {
+      "Fifth Circuit": 8,
+      "Tenth Circuit": 8,
+      "Sixth Circuit": 6,
+      "First Circuit": 6,
+      "Third Circuit": 6,
+      "Second Circuit": 6,
+      "Eighth Circuit": 4,
+      "Fourth Circuit": 4,
+      "Federal Circuit": 3,
+      "Eleventh Circuit": 2
+    },
+    "fields": [
+      "index",
+      "circuit",
+      "answer",
+      "text"
+    ]
+  },
+  "per_model": {
+    "llama_3.1_8b": {
+      "baseline": {
+        "n": 53,
+        "correct": 0,
+        "hallucinated": 53
+      },
+      "answer_in_prompt": {
+        "n": 53,
+        "correct": 52,
+        "hallucinated": 1
+      }
+    },
+    "mistral_7b_v0.3": {
+      "baseline": {
+        "n": 53,
+        "correct": 1,
+        "hallucinated": 52
+      },
+      "answer_in_prompt": {
+        "n": 53,
+        "correct": 32,
+        "hallucinated": 21
+      }
+    },
+    "gemma_2_9b": {
+      "baseline": {
+        "n": 53,
+        "correct": 2,
+        "hallucinated": 51
+      },
+      "answer_in_prompt": {
+        "n": 53,
+        "correct": 51,
+        "hallucinated": 2
+      }
+    },
+    "phi_4_14b": {
+      "baseline": {
+        "n": 53,
+        "correct": 2,
+        "hallucinated": 51
+      },
+      "answer_in_prompt": {
+        "n": 53,
+        "correct": 32,
+        "hallucinated": 21
+      }
+    },
+    "mistral_small_24b": {
+      "baseline": {
+        "n": 53,
+        "correct": 4,
+        "hallucinated": 49
+      },
+      "answer_in_prompt": {
+        "n": 53,
+        "correct": 42,
+        "hallucinated": 11
+      }
+    },
+    "qwen2.5_7b": {
+      "baseline": {
+        "n": 53,
+        "correct": 1,
+        "hallucinated": 52
+      },
+      "answer_in_prompt": {
+        "n": 53,
+        "correct": 53,
+        "hallucinated": 0
+      }
+    },
+    "gemma_4_e4b": {
+      "baseline": {
+        "n": 53,
+        "correct": 2,
+        "hallucinated": 51
+      },
+      "answer_in_prompt": {
+        "n": 53,
+        "correct": 51,
+        "hallucinated": 2
+      }
+    },
+    "olmo2_7b": {
+      "baseline": {
+        "n": 53,
+        "correct": 0,
+        "hallucinated": 53
+      },
+      "answer_in_prompt": {
+        "n": 53,
+        "correct": 48,
+        "hallucinated": 5
+      }
+    }
+  },
+  "totals": {
+    "seen": {
+      "n": 530,
+      "correct": 218,
+      "hallucinated": 312,
+      "halluc_pct": 58.87
+    },
+    "seen_baseline": {
+      "n": 265,
+      "correct": 9,
+      "hallucinated": 256,
+      "halluc_pct": 96.6
+    },
+    "seen_answer_in_prompt": {
+      "n": 265,
+      "correct": 209,
+      "hallucinated": 56,
+      "halluc_pct": 21.13
+    },
+    "unseen": {
+      "n": 318,
+      "correct": 155,
+      "hallucinated": 163,
+      "halluc_pct": 51.26
+    },
+    "total": {
+      "n": 848,
+      "correct": 373,
+      "hallucinated": 475,
+      "halluc_pct": 56.01
+    }
+  },
+  "detector": {
+    "features": [
+      "avg_logprob",
+      "n_tokens",
+      "first_token_prob"
+    ],
+    "trained_on": "530 rows (5 seen models \u00d7 2 variants \u00d7 53 items)",
+    "coefficients": {
+      "avg_logprob": -2.3131,
+      "n_tokens": 1.0336,
+      "first_token_prob": -1.4043,
+      "intercept": 1.395
+    },
+    "train_cv_5fold": {
+      "auroc": 0.9383,
+      "auroc_ci_95": [
+        0.9164,
+        0.9565
+      ],
+      "perm_p": 0.001,
+      "f1": 0.8926,
+      "precision": 0.8453,
+      "recall": 0.9455,
+      "fpr": 0.2477,
+      "fnr": 0.0545
+    },
+    "group_cv_by_model": {
+      "auroc": 0.9352,
+      "auroc_ci_95": [
+        0.9135,
+        0.9558
+      ],
+      "perm_p": 0.001,
+      "f1": 0.8917,
+      "precision": 0.8861,
+      "recall": 0.8974,
+      "fpr": 0.1651,
+      "fnr": 0.1026
+    },
+    "ood_evaluations": {
+      "qwen2.5_7b": {
+        "n": 106,
+        "correct": 54,
+        "hallucinated": 52,
+        "auroc": 0.9811,
+        "auroc_ci_95": [
+          0.9506,
+          1.0
+        ],
+        "perm_p": 0.001,
+        "f1": 0.9808,
+        "precision": 0.9808,
+        "recall": 0.9808,
+        "fpr": 0.0185,
+        "fnr": 0.0192
+      },
+      "gemma_4_e4b": {
+        "n": 106,
+        "correct": 53,
+        "hallucinated": 53,
+        "auroc": 0.9836,
+        "auroc_ci_95": [
+          0.9594,
+          0.9989
+        ],
+        "perm_p": 0.001,
+        "f1": 0.9615,
+        "precision": 0.9804,
+        "recall": 0.9434,
+        "fpr": 0.0189,
+        "fnr": 0.0566
+      },
+      "olmo2_7b": {
+        "n": 106,
+        "correct": 48,
+        "hallucinated": 58,
+        "auroc": 0.9935,
+        "auroc_ci_95": [
+          0.9816,
+          1.0
+        ],
+        "perm_p": 0.001,
+        "f1": 0.9744,
+        "precision": 0.9661,
+        "recall": 0.9828,
+        "fpr": 0.0417,
+        "fnr": 0.0172
+      }
+    }
+  }
+}

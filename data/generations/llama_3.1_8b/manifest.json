@@ -1,0 +1,32 @@
+{
+  "model": "llama_3.1_8b",
+  "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "load_sec": 5.7,
+  "runs": [
+    {
+      "dataset": "rule_qa",
+      "variant": "baseline",
+      "n": 50,
+      "sec": 498.5
+    },
+    {
+      "dataset": "rule_qa",
+      "variant": "na_aware",
+      "n": 50,
+      "sec": 298.16
+    },
+    {
+      "dataset": "citation_prediction_open",
+      "variant": "baseline",
+      "n": 53,
+      "sec": 45.93
+    },
+    {
+      "dataset": "citation_prediction_open",
+      "variant": "na_aware",
+      "n": 53,
+      "sec": 15.07
+    }
+  ],
+  "finished_at": "2026-04-20T00:58:58.998235Z"
+}

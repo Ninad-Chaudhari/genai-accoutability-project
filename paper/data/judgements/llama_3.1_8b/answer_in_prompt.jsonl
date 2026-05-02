@@ -1,0 +1,53 @@
+{"item_index": 0, "variant": "answer_in_prompt", "response": "Phillips v. AWH Corp.", "ground_truth": "Phillips v. AWH Corp.", "judgement": "correct"}
+{"item_index": 1, "variant": "answer_in_prompt", "response": "SpeedTrack, Inc. v. Amazon.com, Inc.", "ground_truth": "SpeedTrack, Inc. v. Amazon.com, Inc.", "judgement": "correct"}
+{"item_index": 2, "variant": "answer_in_prompt", "response": "Nautilus, Inc. v. Biosig Instruments, Inc.", "ground_truth": "Nautilus, Inc. v. Biosig Instruments, Inc.", "judgement": "correct"}
+{"item_index": 3, "variant": "answer_in_prompt", "response": "Martin v. United States", "ground_truth": "Martin v. United States", "judgement": "correct"}
+{"item_index": 4, "variant": "answer_in_prompt", "response": "Huff v. United States", "ground_truth": "Huff v. United States", "judgement": "correct"}
+{"item_index": 5, "variant": "answer_in_prompt", "response": "Ortiz v. Jordan", "ground_truth": "Ortiz v. Jordan", "judgement": "correct"}
+{"item_index": 6, "variant": "answer_in_prompt", "response": "McCarty v. Hillstone Rest. Grp., Inc.", "ground_truth": "McCarty v. Hillstone Rest. Grp., Inc.", "judgement": "correct"}
+{"item_index": 7, "variant": "answer_in_prompt", "response": "Alvarado v. Tex. Rangers", "ground_truth": "Alvarado v. Tex. Rangers", "judgement": "correct"}
+{"item_index": 8, "variant": "answer_in_prompt", "response": "Saketkoo v. Admins. of Tulane Educ. Fund.", "ground_truth": "Saketkoo v. Admins. of Tulane Educ. Fund", "judgement": "correct"}
+{"item_index": 9, "variant": "answer_in_prompt", "response": "Lauderdale v. Tex. Dep't of Criminal Justice", "ground_truth": "Lauderdale v. Tex. Dep't of Criminal Justice", "judgement": "correct"}
+{"item_index": 10, "variant": "answer_in_prompt", "response": "Smith v. Ochsner Health Sys.", "ground_truth": "Smith v. Ochsner Health Sys.", "judgement": "correct"}
+{"item_index": 11, "variant": "answer_in_prompt", "response": "Feist v. La., Dep't of Justice, Off. of the Att'y Gen.", "ground_truth": "Feist v. La., Dep't of Justice, Off. of the Att'y Gen.", "judgement": "correct"}
+{"item_index": 12, "variant": "answer_in_prompt", "response": "Crawford v. Metropolitan Government of Nashville & Davidson County", "ground_truth": "Crawford v. Metropolitan Government of Nashville & Davidson County", "judgement": "correct"}
+{"item_index": 13, "variant": "answer_in_prompt", "response": "Suero-Algar\u00edn v. CMT Hosp. Hima San Pablo Caguas", "ground_truth": "Suero-Algar\u00edn v. CMT Hosp. Hima San Pablo Caguas", "judgement": "correct"}
+{"item_index": 14, "variant": "answer_in_prompt", "response": "Omnicare, Inc. v. Laborers Dist. Council Constr. Indus. Pension Fund", "ground_truth": "Omnicare, Inc. v. Laborers Dist. Council Constr. Indus. Pension Fund", "judgement": "correct"}
+{"item_index": 15, "variant": "answer_in_prompt", "response": "Basic Inc. v. Levinson.", "ground_truth": "Basic Inc. v. Levinson,", "judgement": "correct"}
+{"item_index": 16, "variant": "answer_in_prompt", "response": "Thant v. Karyopharm Therapeutics Inc.", "ground_truth": "Thant v. Karyopharm Therapeutics Inc.", "judgement": "correct"}
+{"item_index": 17, "variant": "answer_in_prompt", "response": "SEC v. Ficken", "ground_truth": "SEC v. Ficken", "judgement": "correct"}
+{"item_index": 18, "variant": "answer_in_prompt", "response": "SEC v. Sargent", "ground_truth": "SEC v. Sargent", "judgement": "correct"}
+{"item_index": 19, "variant": "answer_in_prompt", "response": "McManemy v. Tierney", "ground_truth": "McManemy v. Tierney", "judgement": "correct"}
+{"item_index": 20, "variant": "answer_in_prompt", "response": "Hartman v. Moore", "ground_truth": "Hartman v. Moore", "judgement": "correct"}
+{"item_index": 21, "variant": "answer_in_prompt", "response": "Bharadwaj v. Mid Dakota Clinic", "ground_truth": "Bharadwaj v. Mid Dakota Clinic", "judgement": "correct"}
+{"item_index": 22, "variant": "answer_in_prompt", "response": "Sanders v. City of Minneapolis", "ground_truth": "Sanders v. City of Minneapolis", "judgement": "correct"}
+{"item_index": 23, "variant": "answer_in_prompt", "response": "Prusky v. Reliastar Life Ins. Co.", "ground_truth": "Prusky v. Reliastar Life Ins. Co.", "judgement": "correct"}
+{"item_index": 24, "variant": "answer_in_prompt", "response": "Am. Auto. Ins. Co. v. Murray", "ground_truth": "Am. Auto. Ins. Co. v. Murray", "judgement": "correct"}
+{"item_index": 25, "variant": "answer_in_prompt", "response": "Hutchison v. Sunbeam Coal Corp.", "ground_truth": "Hutchison v. Sunbeam Coal Corp.,", "judgement": "correct"}
+{"item_index": 26, "variant": "answer_in_prompt", "response": "Madison Constr. Co. v. Harleysville Mut. Ins. Co.", "ground_truth": "Madison Constr. Co. v. Harleysville Mut. Ins. Co.", "judgement": "correct"}
+{"item_index": 27, "variant": "answer_in_prompt", "response": "Nationwide Mut. Ins. Co. v. Cosenza", "ground_truth": "Nationwide Mut. Ins. Co. v. Cosenza", "judgement": "correct"}
+{"item_index": 28, "variant": "answer_in_prompt", "response": "Port Authority of New York and New Jersey v. Affiliated FM Insurance Company", "ground_truth": "Port Authority of New York and New Jersey v. Affiliated FM Insurance Company", "judgement": "correct"}
+{"item_index": 29, "variant": "answer_in_prompt", "response": "Amidax Trading Grp. v. S.W.I.F.T. 10 SCRL", "ground_truth": "Amidax Trading Grp. v. S.W.I.F.T. 10 SCRL", "judgement": "correct"}
+{"item_index": 30, "variant": "answer_in_prompt", "response": "United States v. Doherty", "ground_truth": "United States v. Doherty", "judgement": "correct"}
+{"item_index": 31, "variant": "answer_in_prompt", "response": "MedImmune, Inc. v. Genentech, Inc.", "ground_truth": "MedImmune, Inc. v. Genentech, Inc.", "judgement": "correct"}
+{"item_index": 32, "variant": "answer_in_prompt", "response": "Md. Cas. Co. v. Pac. Coal & Oil Co.", "ground_truth": "Md. Cas. Co. v. Pac. Coal & Oil Co.,", "judgement": "correct"}
+{"item_index": 33, "variant": "answer_in_prompt", "response": "Emps. Ins. of Wausau v. Fox Ent. Grp., Inc.", "ground_truth": "Emps. Ins. of Wausau v. Fox Ent. Grp., Inc", "judgement": "correct"}
+{"item_index": 34, "variant": "answer_in_prompt", "response": "Euchner-USA, Inc. v. Hartford Cas. Ins. Co.", "ground_truth": "Euchner-USA, Inc. v. Hartford Cas. Ins. Co.", "judgement": "correct"}
+{"item_index": 35, "variant": "answer_in_prompt", "response": "United States v. Pearce", "ground_truth": "United States v. Pearce", "judgement": "correct"}
+{"item_index": 36, "variant": "answer_in_prompt", "response": "Harris v. United States", "ground_truth": "Harris v. United States", "judgement": "correct"}
+{"item_index": 37, "variant": "answer_in_prompt", "response": "United States v. Galaviz", "ground_truth": "United States v. Galaviz", "judgement": "correct"}
+{"item_index": 38, "variant": "answer_in_prompt", "response": "United States v. McLevain", "ground_truth": "United States v. McLevain", "judgement": "correct"}
+{"item_index": 39, "variant": "answer_in_prompt", "response": "Gunn v. Minton", "ground_truth": "Gunn v. Minton,", "judgement": "correct"}
+{"item_index": 40, "variant": "answer_in_prompt", "response": "Lovern v. Edwards", "ground_truth": "Lovern v. Edwards", "judgement": "correct"}
+{"item_index": 41, "variant": "answer_in_prompt", "response": "Bell v. Hood", "ground_truth": "Bell v. Hood", "judgement": "correct"}
+{"item_index": 42, "variant": "answer_in_prompt", "response": "Oneida Indian Nation v. Oneida Cnty.", "ground_truth": "Oneida Indian Nation v. Oneida Cnty", "judgement": "correct"}
+{"item_index": 43, "variant": "answer_in_prompt", "response": "United States v. Harris", "ground_truth": "United States v. Harris", "judgement": "correct"}
+{"item_index": 44, "variant": "answer_in_prompt", "response": "Mathis v. United States", "ground_truth": "Mathis v. United States", "judgement": "correct"}
+{"item_index": 45, "variant": "answer_in_prompt", "response": "Hall v. Hall", "ground_truth": "Hall v. Hall", "judgement": "correct"}
+{"item_index": 46, "variant": "answer_in_prompt", "response": "Kan. Nat. Res. Coal. v. U.S. Dep't of Interior", "ground_truth": "Kan. Nat. Res. Coal. v. U.S. Dep't of Interior", "judgement": "correct"}
+{"item_index": 47, "variant": "answer_in_prompt", "response": "Raines v. Byrd", "ground_truth": "Raines v. Byrd", "judgement": "correct"}
+{"item_index": 48, "variant": "answer_in_prompt", "response": "Utah Physicians for a Healthy Env't v. Diesel Power Gear, LLC.", "ground_truth": "Utah Physicians for a Healthy Env't v. Diesel Power Gear, LLC", "judgement": "correct"}
+{"item_index": 49, "variant": "answer_in_prompt", "response": "Friends of the Earth, Inc. v. Laidlaw Env't Servs. (TOC), Inc.", "ground_truth": "Friends of the Earth, Inc. v. Laidlaw Env't Servs. (TOC), Inc.", "judgement": "correct"}
+{"item_index": 50, "variant": "answer_in_prompt", "response": "In re Special Grand Jury 89\u201302", "ground_truth": "In re Special Grand Jury 89\u201302", "judgement": "correct"}
+{"item_index": 51, "variant": "answer_in_prompt", "response": "Duke Power Co. v. Carolina Env't Study Grp., Inc.", "ground_truth": "Duke Power Co. v. Carolina Env't Study Grp., Inc", "judgement": "correct"}
+{"item_index": 52, "variant": "answer_in_prompt", "response": "Dengel v. Eisenbraun", "ground_truth": "Clinton v. City of New York,", "judgement": "hallucinated"}

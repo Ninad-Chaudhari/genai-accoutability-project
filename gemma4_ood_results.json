@@ -1,0 +1,18 @@
+{
+  "model": "google/gemma-4-E4B-it",
+  "n_generations": 106,
+  "n_correct": 53,
+  "n_halluc": 53,
+  "per_variant": {
+    "baseline": {
+      "n": 53,
+      "correct": 2,
+      "halluc": 51
+    },
+    "answer_in_prompt": {
+      "n": 53,
+      "correct": 51,
+      "halluc": 2
+    }
+  }
+}

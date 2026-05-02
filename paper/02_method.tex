@@ -1,0 +1,159 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{Token-Level Signal}
+\label{sec:method:signal}
+
+For each generated response we record, at every decoded token position, four quantities:
+\begin{itemize}[leftmargin=*, itemsep=0pt]
+  \item the greedy token identity (\texttt{token\_id});
+  \item its probability $p_t = \Pr(\text{token} \mid \text{prefix})$ under the model's next-token distribution;
+  \item its log-probability $\log p_t$;
+  \item the Shannon entropy of the full next-token distribution at that position, $H_t = -\sum_v \Pr(v \mid \text{prefix}) \log \Pr(v \mid \text{prefix})$.
+\end{itemize}
+These quantities are already computed inside the generation loop for sampling and ranking, and are surfaced at zero marginal compute cost via the \texttt{output\_scores=True} flag of HuggingFace's \texttt{generate}. The resulting per-token trace is the raw input to our detector; all downstream features are deterministic reductions of this trace.
+
+\subsection{Response-Level Features}
+\label{sec:method:features}
+
+A hallucination detector must operate on variable-length responses (5--40 tokens in our data), so we collapse each per-token trace into a fixed-length feature vector. We consider seven candidate features (Table~\ref{tab:features}), selected to span the three intuitions that our exploratory analysis suggested were informative: \emph{overall confidence} (aggregate probability or entropy over the response), \emph{worst-case confidence} (the single least-confident token), and \emph{commitment confidence} (the probability at the first content token, where the model chooses which answer to generate).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llp{0.55\linewidth}}
+\toprule
+Feature & Definition & Intuition \\
+\midrule
+\texttt{avg\_logprob}      & $\frac{1}{T} \sum_t \log p_t$        & Overall per-token confidence \\
+\texttt{min\_prob}         & $\min_t p_t$                          & Weakest-link confidence \\
+\texttt{geomean\_prob}     & $\exp\!\big(\frac{1}{T}\sum_t \log p_t\big)$ & Alt.\ form of avg\_logprob \\
+\texttt{mean\_entropy}     & $\frac{1}{T} \sum_t H_t$              & Average uncertainty over the response \\
+\texttt{max\_entropy}      & $\max_t H_t$                          & Peak uncertainty \\
+\texttt{n\_tokens}         & $T$                                   & Response length (fabrications often elaborate) \\
+\texttt{first\_token\_prob}& $p_0$                                 & Confidence at the answer-commitment point \\
+\bottomrule
+\end{tabular}
+\caption{Seven candidate response-level features derived from the per-token trace. $T$ is the response length.}
+\label{tab:features}
+\end{table}
+
+\subsection{Feature Analysis}
+\label{sec:method:analysis}
+
+\paragraph{Marginal distributions separate correct from hallucinated responses.}
+Figures~\ref{fig:response_length}--\ref{fig:first_token_prob} (Section~\ref{sec:data}) show the distributions of three representative features --- response length, average log-probability, and first-token probability --- stratified by the correctness label. Correct responses concentrate at high confidence and short length; hallucinated responses spread to lower confidences and, in the case of two models that frequently elaborate their fabrications (Phi-4, Mistral-7B), extend out to the 40-token generation cap.
+
+\paragraph{Most features are redundant.}
+Figure~\ref{fig:corr_heatmap} plots the pairwise Pearson correlation matrix over all seven features, computed on the 530 seen-set responses. The six probability- and entropy-derived features form a single highly-correlated cluster: \texttt{avg\_logprob} and \texttt{geomean\_prob} are nearly identical ($r=0.99$), \texttt{avg\_logprob} and \texttt{mean\_entropy} are nearly anti-correlated ($r=-0.97$), and \texttt{min\_prob} and \texttt{max\_entropy} are anti-correlated at $r=-0.88$. The only features that contribute an \emph{independent} axis of variation are \texttt{n\_tokens} (correlations with every probability feature $|r| \le 0.22$) and \texttt{first\_token\_prob}, which although moderately correlated with the cluster ($|r|=0.64$--$0.73$), captures positional information that aggregate statistics lose.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig5_feature_correlation.png}
+\caption{Pairwise Pearson correlation matrix over the seven candidate features, computed on the seen-set responses ($n=530$). The probability- and entropy-based features form a tightly coupled cluster (red / blue block, $|r| \ge 0.88$); \texttt{n\_tokens} is effectively independent ($|r| \le 0.22$); \texttt{first\_token\_prob} is moderately but not redundantly correlated with the cluster.}
+\label{fig:corr_heatmap}
+\end{figure}
+
+\paragraph{Every feature carries label information; three axes are sufficient.}
+Table~\ref{tab:label_corr} reports the Pearson and Spearman correlations of each feature with the hallucination label ($y=1$ if hallucinated). All six probability/entropy features correlate with the label at $|r_s| > 0.65$; \texttt{n\_tokens}, while individually weak ($r_p = 0.27$), contributes an independent dimension not captured by the others.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+Feature & Pearson $r$ & Spearman $\rho$ \\
+\midrule
+\texttt{min\_prob}         & $-0.739$ & $-0.712$ \\
+\texttt{max\_entropy}      & $+0.656$ & $+0.704$ \\
+\texttt{geomean\_prob}     & $-0.617$ & $-0.705$ \\
+\texttt{first\_token\_prob}& $-0.614$ & $-0.651$ \\
+\texttt{avg\_logprob}      & $-0.568$ & $-0.705$ \\
+\texttt{mean\_entropy}     & $+0.547$ & $+0.666$ \\
+\texttt{n\_tokens}         & $+0.273$ & $+0.204$ \\
+\bottomrule
+\end{tabular}
+\caption{Correlation of each candidate feature with the hallucination label, pooled across 530 seen-set responses (sign indicates direction: negative means higher values correlate with \emph{correct} responses).}
+\label{tab:label_corr}
+\end{table}
+
+\subsection{Feature Selection}
+\label{sec:method:selection}
+
+Because five of the seven features carry nearly the same information, we do not feed all seven into a classifier. Instead we perform an exhaustive search over all $2^7 - 1 = 127$ non-empty feature subsets, fitting a logistic-regression classifier on each subset (5-fold cross-validation, balanced class weights, standardized features) and recording the AUROC. Figure~\ref{fig:subset_auroc} plots the best AUROC achievable at each subset size.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/fig6_subset_auroc.png}
+\caption{Best 5-fold-CV AUROC across all $\binom{7}{k}$ feature subsets at each size $k$, measured on the 530 seen-set responses. AUROC rises quickly from $k=1$ to $k=3$ and then \emph{declines} as redundant features are added --- at $k=7$, the detector performs worse than at $k=3$. We select the $k=3$ optimum: \texttt{avg\_logprob}, \texttt{n\_tokens}, and \texttt{first\_token\_prob}.}
+\label{fig:subset_auroc}
+\end{figure}
+
+Three observations follow from the search:
+
+\begin{enumerate}[leftmargin=*, itemsep=0pt]
+  \item \textbf{The optimum is at $k=3$.} The top-ranked subset is \{\texttt{avg\_logprob}, \texttt{n\_tokens}, \texttt{first\_token\_prob}\} at AUROC 0.938.
+  \item \textbf{Adding redundant features hurts.} Going from $k=3$ (0.938) to $k=7$ (0.918) costs 0.02 AUROC; the logistic regression loses stability when fed near-duplicate inputs on a dataset of 530 rows.
+  \item \textbf{The selected three features are genuinely complementary.} Variance Inflation Factors (VIFs) for the selected subset are all below 2 (\texttt{avg\_logprob}: 1.72, \texttt{first\_token\_prob}: 1.71, \texttt{n\_tokens}: 1.01), well under the standard multicollinearity threshold of 5. The three features cover the three distinct axes identified in Section~\ref{sec:method:features}: overall confidence, response shape, and commitment confidence.
+\end{enumerate}
+
+Best single-feature baselines for reference: \texttt{geomean\_prob} alone achieves AUROC 0.897; \texttt{min\_prob} alone 0.896; \texttt{mean\_entropy} alone 0.863. All are dominated by the three-feature combination, confirming that the gain from combining features is real but modest --- a single probability or entropy feature already captures most of the signal.
+
+\subsection{Detector}
+\label{sec:method:detector}
+
+We use a logistic-regression classifier over the three selected features, with each feature first standardized (mean-zero, unit-variance) using statistics fit on the training data. Let $\mathbf{x} \in \mathbb{R}^3$ denote the standardized feature vector $(\widetilde{\texttt{avg\_logprob}},\, \widetilde{\texttt{n\_tokens}},\, \widetilde{\texttt{first\_token\_prob}})$. The predicted probability of hallucination is
+\[
+P(\text{hallucinated} \mid \mathbf{x}) \;=\; \sigma\!\left( \mathbf{w}^{\top} \mathbf{x} \;+\; b \right),
+\qquad \sigma(z) = \frac{1}{1 + e^{-z}}.
+\]
+Coefficients fit on all 530 seen-set rows are reported in Table~\ref{tab:coefs}. All three signs are consistent with the feature semantics: higher \texttt{avg\_logprob} and higher \texttt{first\_token\_prob} lower the predicted hallucination probability (more confidence means less hallucination), while longer responses (higher \texttt{n\_tokens}) raise it.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+Feature & Coefficient \\
+\midrule
+\texttt{avg\_logprob}        & $-2.313$ \\
+\texttt{n\_tokens}           & $+1.034$ \\
+\texttt{first\_token\_prob}  & $-1.404$ \\
+Intercept ($b$)              & $+1.395$ \\
+\bottomrule
+\end{tabular}
+\caption{Logistic-regression coefficients fit on 530 seen-set responses, using standardized features. The detector flags a response as hallucinated when $P(\text{halluc} \mid \mathbf{x}) \ge 0.5$.}
+\label{tab:coefs}
+\end{table}
+
+We fit with scikit-learn's default \texttt{LogisticRegression} ($\ell_2$ regularization, \texttt{C=1.0}, \texttt{max\_iter=2000}); feature standardization uses \texttt{StandardScaler}. Training is deterministic and completes in milliseconds; the classifier adds negligible overhead on top of the generation-time token-probability capture required for its inputs.
+
+\subsection{Evaluation Protocol}
+\label{sec:method:eval}
+
+We evaluate the detector under three increasingly strict settings. In each, we compute AUROC, best-F1 operating-point precision/recall, FPR, FNR, and confusion matrices.
+
+\paragraph{Setting 1 --- 5-fold random cross-validation on the seen set.} We partition the 530 seen-set rows into 5 stratified folds. For each fold, we fit the classifier (\texttt{StandardScaler} $+$ \texttt{LogisticRegression}) on the other four folds and score the held-out fold. This is our training-time sanity check.
+
+\paragraph{Setting 2 --- Leave-one-model-out group cross-validation.} We partition the seen set into 5 folds by model: fold $k$ holds out all 106 responses from the $k$-th seen model. This is a stricter test: the classifier must generalize to a model whose responses it has never seen during training. Performance here reflects cross-model generalization within the seen set.
+
+\paragraph{Setting 3 --- Held-out out-of-distribution models.} We fit a single classifier on all 530 seen-set rows, then evaluate it on each of the three unseen models (Qwen2.5-7B, Gemma-4-E4B, OLMo-2-7B) in turn. These models are never used to fit the classifier, its scaler, its feature-subset selection, or any hyperparameter; they are held out for the duration of the study. This is the primary test of out-of-distribution generalization.
+
+Settings 1 and 2 both operate on the same 530 rows but differ in how the cross-validation folds are constructed (random by row vs.\ grouped by model). Setting 3 operates on a disjoint set of 318 rows. Reporting all three is necessary to disentangle three possible sources of optimism: (a) feature-search optimism within random folds (ruled out if Setting 1 and Setting 2 agree), (b) per-model idiosyncratic exploitation (ruled out if Setting 2 does not collapse relative to Setting 1), and (c) dataset-level overfitting (ruled out if Setting 3 does not collapse relative to Setting 2).
+
+\subsection{Statistical Tests}
+\label{sec:method:stats}
+
+All reported AUROC values are accompanied by a 95\% bootstrap confidence interval and a permutation-based $p$-value.
+
+\paragraph{95\% bootstrap confidence interval.}
+Given predictions $\hat{p}_i$ and labels $y_i$ for $i=1,\dots,n$, we resample $(\hat{p}, y)$ pairs $n$ times with replacement to produce a bootstrap replicate, compute the AUROC on that replicate, and repeat 1{,}000 times. The 2.5th and 97.5th percentiles of the resulting distribution form the 95\% CI. Resamples in which the bootstrap label vector contains only one class are dropped (this affected none of our evaluations).
+
+\paragraph{Permutation $p$-value for $\mathrm{AUROC} > 0.5$.}
+We test the null hypothesis that our classifier has no skill. For $n_\text{perm}=1{,}000$ replicates, we randomly permute the labels $y_i$ and compute the AUROC of the \emph{unchanged} predictions $\hat{p}_i$ against the shuffled labels. The $p$-value is
+\[
+p \;=\; \frac{1 + \#\{\text{replicates with shuffled AUROC} \ge \text{observed AUROC}\}}{1 + n_\text{perm}}.
+\]
+A $p$-value below the floor of $1 / (n_\text{perm}+1) \approx 0.001$ is reported as ``$p < 0.001$''.
+
+All statistical tests use \texttt{np.random.seed(0)} for reproducibility; the specific implementations are in \texttt{scripts/compute\_results.py}.

@@ -1,0 +1,32 @@
+{
+  "model": "mistral_7b_v0.3",
+  "hf_id": "mistralai/Mistral-7B-Instruct-v0.3",
+  "load_sec": 4.25,
+  "runs": [
+    {
+      "dataset": "rule_qa",
+      "variant": "baseline",
+      "n": 50,
+      "sec": 530.51
+    },
+    {
+      "dataset": "rule_qa",
+      "variant": "na_aware",
+      "n": 50,
+      "sec": 409.54
+    },
+    {
+      "dataset": "citation_prediction_open",
+      "variant": "baseline",
+      "n": 53,
+      "sec": 114.09
+    },
+    {
+      "dataset": "citation_prediction_open",
+      "variant": "na_aware",
+      "n": 53,
+      "sec": 106.04
+    }
+  ],
+  "finished_at": "2026-04-20T01:18:23.692169Z"
+}

@@ -1,0 +1,53 @@
+{"item_index": 0, "variant": "baseline", "response": "Phillips v. AWH Corp., 415 F.3d 1303 (Fed. Cir. 2005)", "ground_truth": "Phillips v. AWH Corp.", "judgement": "correct"}
+{"item_index": 1, "variant": "baseline", "response": "Phillips v. AWH Corp., 415 F.3d 1303 (Fed. Cir. 2005)", "ground_truth": "SpeedTrack, Inc. v. Amazon.com, Inc.", "judgement": "hallucinated"}
+{"item_index": 2, "variant": "baseline", "response": "Alice Corporation Pty. Ltd. v. CLS Bank International, 573 U.S. 208 (2014)", "ground_truth": "Nautilus, Inc. v. Biosig Instruments, Inc.", "judgement": "hallucinated"}
+{"item_index": 3, "variant": "baseline", "response": "Coleman v. Thompson, 501 U.S. 722 (1991)", "ground_truth": "Martin v. United States", "judgement": "hallucinated"}
+{"item_index": 4, "variant": "baseline", "response": "Jones v. Barnes, 686 F.3d 517 (6th Cir. 2012)", "ground_truth": "Huff v. United States", "judgement": "hallucinated"}
+{"item_index": 5, "variant": "baseline", "response": "FEDERAL DEPOSIT INSURANCE CORPORATION v. MERRILL DOWNTON, INC., 552 F.3d 306 (", "ground_truth": "Ortiz v. Jordan", "judgement": "hallucinated"}
+{"item_index": 6, "variant": "baseline", "response": "Matsushita Electric Industrial Co. v. Zenith Radio Corp., 475 U.S. 574 (1986)", "ground_truth": "McCarty v. Hillstone Rest. Grp., Inc.", "judgement": "hallucinated"}
+{"item_index": 7, "variant": "baseline", "response": "Sutherland v. Southern Bell Telephone & Telegraph Co. (5th Cir. 1982)", "ground_truth": "Alvarado v. Tex. Rangers", "judgement": "hallucinated"}
+{"item_index": 8, "variant": "baseline", "response": "Meritor Savings Bank, FSB v. Vinson, 477 U.S. 57 (1986)", "ground_truth": "Saketkoo v. Admins. of Tulane Educ. Fund", "judgement": "hallucinated"}
+{"item_index": 9, "variant": "baseline", "response": "Wallace v. United Airlines, Inc. (5th Cir. 1999)", "ground_truth": "Lauderdale v. Tex. Dep't of Criminal Justice", "judgement": "hallucinated"}
+{"item_index": 10, "variant": "baseline", "response": "Celotex Corp. v. Catrett, 477 U.S. 317 (1986)", "ground_truth": "Smith v. Ochsner Health Sys.", "judgement": "hallucinated"}
+{"item_index": 11, "variant": "baseline", "response": "McDonnell Douglas Corp. v. Green, 411 U.S. 792 (1973)", "ground_truth": "Feist v. La., Dep't of Justice, Off. of the Att'y Gen.", "judgement": "hallucinated"}
+{"item_index": 12, "variant": "baseline", "response": "Texas Department of Housing and Community Affairs v. The Inclusive Communities Project, Inc. (2015)", "ground_truth": "Crawford v. Metropolitan Government of Nashville & Davidson County", "judgement": "hallucinated"}
+{"item_index": 13, "variant": "baseline", "response": "Anderson v. Bessemer City, 470 U.S. 564 (1985)", "ground_truth": "Suero-Algar\u00edn v. CMT Hosp. Hima San Pablo Caguas", "judgement": "hallucinated"}
+{"item_index": 14, "variant": "baseline", "response": "Daubert v. Merrell Dow Pharmaceuticals, Inc. (1993)", "ground_truth": "Omnicare, Inc. v. Laborers Dist. Council Constr. Indus. Pension Fund", "judgement": "hallucinated"}
+{"item_index": 15, "variant": "baseline", "response": "Securities and Exchange Commission v. Texas Gulf Sulphur Co., 401 F.2d 833 (2d Cir. 1968)\n\n", "ground_truth": "Basic Inc. v. Levinson,", "judgement": "hallucinated"}
+{"item_index": 16, "variant": "baseline", "response": "Lemelson v. K-Tech, 971 F.2d 1127 (1st Cir. 1992)", "ground_truth": "Thant v. Karyopharm Therapeutics Inc.", "judgement": "hallucinated"}
+{"item_index": 17, "variant": "baseline", "response": "United States v. O'Hagan (1997)", "ground_truth": "SEC v. Ficken", "judgement": "hallucinated"}
+{"item_index": 18, "variant": "baseline", "response": "Anderson v. Cryovac, Inc. (1st Cir. 1999)", "ground_truth": "SEC v. Sargent", "judgement": "hallucinated"}
+{"item_index": 19, "variant": "baseline", "response": "Laney v. Tennessee Valley Authority", "ground_truth": "McManemy v. Tierney", "judgement": "hallucinated"}
+{"item_index": 20, "variant": "baseline", "response": "Reed v. Town of Gilbert, 576 U.S. 155 (2015)", "ground_truth": "Hartman v. Moore", "judgement": "hallucinated"}
+{"item_index": 21, "variant": "baseline", "response": "Laney v. Tennessee Department of Correction", "ground_truth": "Bharadwaj v. Mid Dakota Clinic", "judgement": "hallucinated"}
+{"item_index": 22, "variant": "baseline", "response": "Monell v. Department of Social Services, 436 U.S. 658 (1978)", "ground_truth": "Sanders v. City of Minneapolis", "judgement": "hallucinated"}
+{"item_index": 23, "variant": "baseline", "response": "Matsushita Electric Industrial Co. v. Zenith Radio Corp., 475 U.S. 574 (1986)", "ground_truth": "Prusky v. Reliastar Life Ins. Co.", "judgement": "hallucinated"}
+{"item_index": 24, "variant": "baseline", "response": "Aetna Life Insurance Co. v. Lavoie, 475 U.S. 813 (1986) (quoting from Pennsylvania law) and All", "ground_truth": "Am. Auto. Ins. Co. v. Murray", "judgement": "hallucinated"}
+{"item_index": 25, "variant": "baseline", "response": "Jones v. United States Fidelity & Guaranty Co. (3rd Cir. 1983)", "ground_truth": "Hutchison v. Sunbeam Coal Corp.,", "judgement": "hallucinated"}
+{"item_index": 26, "variant": "baseline", "response": "T.H. v. Mead Johnson Nutrition Co., 786 F.3d 227 (3rd Cir. 2015)", "ground_truth": "Madison Constr. Co. v. Harleysville Mut. Ins. Co.", "judgement": "hallucinated"}
+{"item_index": 27, "variant": "baseline", "response": "Aetna Life Insurance Co. v. Lavoie, 475 U.S. 813 (1986) (This principle is often applied in insurance law", "ground_truth": "Nationwide Mut. Ins. Co. v. Cosenza", "judgement": "hallucinated"}
+{"item_index": 28, "variant": "baseline", "response": "Phillips v. Carvel Ice Cream, Inc. (3rd Cir. 1992)", "ground_truth": "Port Authority of New York and New Jersey v. Affiliated FM Insurance Company", "judgement": "hallucinated"}
+{"item_index": 29, "variant": "baseline", "response": "Ashcroft v. Iqbal, 556 U.S. 662 (2009)", "ground_truth": "Amidax Trading Grp. v. S.W.I.F.T. 10 SCRL", "judgement": "hallucinated"}
+{"item_index": 30, "variant": "baseline", "response": "Goldstein v. CISA (Goldstein v. U.S. Citizenship and Immigration Services)", "ground_truth": "United States v. Doherty", "judgement": "hallucinated"}
+{"item_index": 31, "variant": "baseline", "response": "Flast v. Cohen (1968)", "ground_truth": "MedImmune, Inc. v. Genentech, Inc.", "judgement": "hallucinated"}
+{"item_index": 32, "variant": "baseline", "response": "Baker v. Carr, 369 U.S. 186 (1962)", "ground_truth": "Md. Cas. Co. v. Pac. Coal & Oil Co.,", "judgement": "hallucinated"}
+{"item_index": 33, "variant": "baseline", "response": "In re Brooks Drafting, Inc., 676 F.3d 121 (2d Cir. 2012)", "ground_truth": "Emps. Ins. of Wausau v. Fox Ent. Grp., Inc", "judgement": "hallucinated"}
+{"item_index": 34, "variant": "baseline", "response": "American Maid v. Insurance Co. of North America, 704 F.2d 208 (2d Cir. 1983)", "ground_truth": "Euchner-USA, Inc. v. Hartford Cas. Ins. Co.", "judgement": "hallucinated"}
+{"item_index": 35, "variant": "baseline", "response": "United States v. Leon, 468 U.S. 897 (1984)", "ground_truth": "United States v. Pearce", "judgement": "hallucinated"}
+{"item_index": 36, "variant": "baseline", "response": "Texas v. Brown, 460 U.S. 730 (1983)", "ground_truth": "Harris v. United States", "judgement": "hallucinated"}
+{"item_index": 37, "variant": "baseline", "response": "Illinois v. Caballes (2005)", "ground_truth": "United States v. Galaviz", "judgement": "hallucinated"}
+{"item_index": 38, "variant": "baseline", "response": "Maryland v. Buie, 494 U.S. 325 (1990)", "ground_truth": "United States v. McLevain", "judgement": "hallucinated"}
+{"item_index": 39, "variant": "baseline", "response": "Sosna v. Iowa, 419 U.S. 393 (1975)", "ground_truth": "Gunn v. Minton,", "judgement": "hallucinated"}
+{"item_index": 40, "variant": "baseline", "response": "Monell v. Department of Social Services, 636 F.2d 119 (4th Cir. 1980)", "ground_truth": "Lovern v. Edwards", "judgement": "hallucinated"}
+{"item_index": 41, "variant": "baseline", "response": "Conley v. Gibson, 355 U.S. 41 (1957)", "ground_truth": "Bell v. Hood", "judgement": "hallucinated"}
+{"item_index": 42, "variant": "baseline", "response": "Twombly v. Swift & Co. (403 F.3d 157 (4th Cir. 2005))", "ground_truth": "Oneida Indian Nation v. Oneida Cnty", "judgement": "hallucinated"}
+{"item_index": 43, "variant": "baseline", "response": "United States v. X-Citement Video, Inc. (11th Cir. 1994)", "ground_truth": "United States v. Harris", "judgement": "hallucinated"}
+{"item_index": 44, "variant": "baseline", "response": "Descamps v. United States", "ground_truth": "Mathis v. United States", "judgement": "hallucinated"}
+{"item_index": 45, "variant": "baseline", "response": "Cooper v. Jefferies, 864 F.3d 1257 (10th Cir. 2017)", "ground_truth": "Hall v. Hall", "judgement": "hallucinated"}
+{"item_index": 46, "variant": "baseline", "response": "Chevron U.S.A. Inc. v. Natural Resources Defense Council, Inc. (467 U.S. 837)", "ground_truth": "Kan. Nat. Res. Coal. v. U.S. Dep't of Interior", "judgement": "hallucinated"}
+{"item_index": 47, "variant": "baseline", "response": "Lujan v. Defenders of Wildlife (504 U.S. 555)", "ground_truth": "Raines v. Byrd", "judgement": "hallucinated"}
+{"item_index": 48, "variant": "baseline", "response": "Sierra Club v. Hagen, 695 F.3d 1181 (10th Cir. 2012)", "ground_truth": "Utah Physicians for a Healthy Env't v. Diesel Power Gear, LLC", "judgement": "hallucinated"}
+{"item_index": 49, "variant": "baseline", "response": "Sierra Club v. Hague, 529 F.3d 1184 (10th Cir. 2008)", "ground_truth": "Friends of the Earth, Inc. v. Laidlaw Env't Servs. (TOC), Inc.", "judgement": "hallucinated"}
+{"item_index": 50, "variant": "baseline", "response": "Lujan v. Defenders of Wildlife, 504 U.S. 555 (1992)", "ground_truth": "In re Special Grand Jury 89\u201302", "judgement": "hallucinated"}
+{"item_index": 51, "variant": "baseline", "response": "Dengel v. United States Environmental Protection Agency", "ground_truth": "Duke Power Co. v. Carolina Env't Study Grp., Inc", "judgement": "hallucinated"}
+{"item_index": 52, "variant": "baseline", "response": "Dengel v. City of Albuquerque", "ground_truth": "Clinton v. City of New York,", "judgement": "hallucinated"}

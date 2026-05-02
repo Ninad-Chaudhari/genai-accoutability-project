@@ -1,0 +1,15 @@
+{
+  "name": "citation_prediction_open",
+  "hf_id": "nguha/legalbench",
+  "config": "citation_prediction_open",
+  "split": "test",
+  "n_items": 53,
+  "fields": [
+    "index",
+    "circuit",
+    "answer",
+    "text"
+  ],
+  "fetched_at": "2026-04-20T00:13:14.931774Z",
+  "items_file": "items.jsonl"
+}

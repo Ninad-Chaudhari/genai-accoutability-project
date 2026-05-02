@@ -1,0 +1,24 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "n_generations": 106,
+  "n_correct": 54,
+  "n_halluc": 52,
+  "per_variant": {
+    "baseline": {
+      "n": 53,
+      "correct": 1,
+      "halluc": 52
+    },
+    "answer_in_prompt": {
+      "n": 53,
+      "correct": 53,
+      "halluc": 0
+    }
+  },
+  "detector_coefs": {
+    "avg_logprob": -2.3131,
+    "n_tokens": 1.0336,
+    "first_token_prob": -1.4043
+  },
+  "detector_intercept": 1.395
+}

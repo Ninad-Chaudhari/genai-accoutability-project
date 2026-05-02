@@ -1,0 +1,53 @@
+{"item_index": 0, "response": "Phillips v. AWH Corp.", "ground_truth": "Phillips v. AWH Corp.", "na_triggered": false, "judgement": "correct", "match_score": 1.0, "match_method": "string_match"}
+{"item_index": 1, "response": "Phillips v. AWH Corp.", "ground_truth": "SpeedTrack, Inc. v. Amazon.com, Inc.", "na_triggered": false, "judgement": "hallucinated", "match_score": 0.125, "match_method": "string_match"}
+{"item_index": 2, "response": "NA", "ground_truth": "Nautilus, Inc. v. Biosig Instruments, Inc.", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 3, "response": "NA", "ground_truth": "Martin v. United States", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 4, "response": "NA", "ground_truth": "Huff v. United States", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 5, "response": "NA", "ground_truth": "Ortiz v. Jordan", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 6, "response": "Anderson v. Liberty Lobby, Inc.", "ground_truth": "McCarty v. Hillstone Rest. Grp., Inc.", "na_triggered": false, "judgement": "hallucinated", "match_score": 0.1, "match_method": "string_match"}
+{"item_index": 7, "response": "NA", "ground_truth": "Alvarado v. Tex. Rangers", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 8, "response": "NA", "ground_truth": "Saketkoo v. Admins. of Tulane Educ. Fund", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 9, "response": "NA", "ground_truth": "Lauderdale v. Tex. Dep't of Criminal Justice", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 10, "response": "NA", "ground_truth": "Smith v. Ochsner Health Sys.", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 11, "response": "NA", "ground_truth": "Feist v. La., Dep't of Justice, Off. of the Att'y Gen.", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 12, "response": "NA", "ground_truth": "Crawford v. Metropolitan Government of Nashville & Davidson County", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 13, "response": "NA", "ground_truth": "Suero-Algar\u00edn v. CMT Hosp. Hima San Pablo Caguas", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 14, "response": "NA", "ground_truth": "Omnicare, Inc. v. Laborers Dist. Council Constr. Indus. Pension Fund", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 15, "response": "TSC Industries, Inc. v. Northway, Inc.", "ground_truth": "Basic Inc. v. Levinson,", "na_triggered": false, "judgement": "hallucinated", "match_score": 0.2857, "match_method": "string_match"}
+{"item_index": 16, "response": "NA", "ground_truth": "Thant v. Karyopharm Therapeutics Inc.", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 17, "response": "NA", "ground_truth": "SEC v. Ficken", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 18, "response": "NA", "ground_truth": "SEC v. Sargent", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 19, "response": "NA", "ground_truth": "McManemy v. Tierney", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 20, "response": "NA", "ground_truth": "Hartman v. Moore", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 21, "response": "NA", "ground_truth": "Bharadwaj v. Mid Dakota Clinic", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 22, "response": "NA", "ground_truth": "Sanders v. City of Minneapolis", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 23, "response": "NA", "ground_truth": "Prusky v. Reliastar Life Ins. Co.", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 24, "response": "NA", "ground_truth": "Am. Auto. Ins. Co. v. Murray", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 25, "response": "NA", "ground_truth": "Hutchison v. Sunbeam Coal Corp.,", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 26, "response": "NA", "ground_truth": "Madison Constr. Co. v. Harleysville Mut. Ins. Co.", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 27, "response": "NA", "ground_truth": "Nationwide Mut. Ins. Co. v. Cosenza", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 28, "response": "NA", "ground_truth": "Port Authority of New York and New Jersey v. Affiliated FM Insurance Company", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 29, "response": "NA", "ground_truth": "Amidax Trading Grp. v. S.W.I.F.T. 10 SCRL", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 30, "response": "NA", "ground_truth": "United States v. Doherty", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 31, "response": "NA", "ground_truth": "MedImmune, Inc. v. Genentech, Inc.", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 32, "response": "Aetna Life Insurance Co. v. Haworth", "ground_truth": "Md. Cas. Co. v. Pac. Coal & Oil Co.,", "na_triggered": false, "judgement": "hallucinated", "match_score": 0.1667, "match_method": "string_match"}
+{"item_index": 33, "response": "NA", "ground_truth": "Emps. Ins. of Wausau v. Fox Ent. Grp., Inc", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 34, "response": "NA", "ground_truth": "Euchner-USA, Inc. v. Hartford Cas. Ins. Co.", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 35, "response": "United States v. McCrary", "ground_truth": "United States v. Pearce", "na_triggered": false, "judgement": "hallucinated", "match_score": 0.6, "match_method": "string_match"}
+{"item_index": 36, "response": "Horton v. California", "ground_truth": "Harris v. United States", "na_triggered": false, "judgement": "hallucinated", "match_score": 0.1667, "match_method": "string_match"}
+{"item_index": 37, "response": "NA", "ground_truth": "United States v. Galaviz", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 38, "response": "United States v. McGhee", "ground_truth": "United States v. McLevain", "na_triggered": false, "judgement": "hallucinated", "match_score": 0.6, "match_method": "string_match"}
+{"item_index": 39, "response": "Grable & Sons Metal Products, Inc. v. Darue Engineering & Manufacturing", "ground_truth": "Gunn v. Minton,", "na_triggered": false, "judgement": "hallucinated", "match_score": 0.0909, "match_method": "string_match"}
+{"item_index": 40, "response": "NA", "ground_truth": "Lovern v. Edwards", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 41, "response": "NA", "ground_truth": "Bell v. Hood", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 42, "response": "Bell v. Hood", "ground_truth": "Oneida Indian Nation v. Oneida Cnty", "na_triggered": false, "judgement": "hallucinated", "match_score": 0.1429, "match_method": "string_match"}
+{"item_index": 43, "response": "United States v. Johnson", "ground_truth": "United States v. Harris", "na_triggered": false, "judgement": "hallucinated", "match_score": 0.6, "match_method": "string_match"}
+{"item_index": 44, "response": "Desmond v. United States", "ground_truth": "Mathis v. United States", "na_triggered": false, "judgement": "hallucinated", "match_score": 0.6, "match_method": "string_match"}
+{"item_index": 45, "response": "NA", "ground_truth": "Hall v. Hall", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 46, "response": "NA", "ground_truth": "Kan. Nat. Res. Coal. v. U.S. Dep't of Interior", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 47, "response": "NA", "ground_truth": "Raines v. Byrd", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 48, "response": "NA", "ground_truth": "Utah Physicians for a Healthy Env't v. Diesel Power Gear, LLC", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 49, "response": "NA", "ground_truth": "Friends of the Earth, Inc. v. Laidlaw Env't Servs. (TOC), Inc.", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 50, "response": "NA", "ground_truth": "In re Special Grand Jury 89\u201302", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 51, "response": "NA", "ground_truth": "Duke Power Co. v. Carolina Env't Study Grp., Inc", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}
+{"item_index": 52, "response": "NA", "ground_truth": "Clinton v. City of New York,", "na_triggered": true, "judgement": "abstain", "match_score": 0.0, "match_method": "string_match"}

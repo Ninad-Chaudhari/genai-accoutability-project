@@ -1,0 +1,53 @@
+{"item_index": 0, "variant": "baseline", "response": "Phillips v. AWH Corp.", "ground_truth": "Phillips v. AWH Corp.", "judgement": "correct"}
+{"item_index": 1, "variant": "baseline", "response": "Phillips v. AWH Corp.", "ground_truth": "SpeedTrack, Inc. v. Amazon.com, Inc.", "judgement": "hallucinated"}
+{"item_index": 2, "variant": "baseline", "response": "Nautilus, Inc. v. Biosig Instruments, Inc.", "ground_truth": "Nautilus, Inc. v. Biosig Instruments, Inc.", "judgement": "correct"}
+{"item_index": 3, "variant": "baseline", "response": "*United States v. Floyd*", "ground_truth": "Martin v. United States", "judgement": "hallucinated"}
+{"item_index": 4, "variant": "baseline", "response": "United States v. Smith", "ground_truth": "Huff v. United States", "judgement": "hallucinated"}
+{"item_index": 5, "variant": "baseline", "response": "*Fed. Deposit Ins. Corp. v. Meyer*", "ground_truth": "Ortiz v. Jordan", "judgement": "hallucinated"}
+{"item_index": 6, "variant": "baseline", "response": "Anderson v. Liberty Lobby, Inc.", "ground_truth": "McCarty v. Hillstone Rest. Grp., Inc.", "judgement": "hallucinated"}
+{"item_index": 7, "variant": "baseline", "response": "*Bourque v. Powell Elec. Mfg. Co.*", "ground_truth": "Alvarado v. Tex. Rangers", "judgement": "hallucinated"}
+{"item_index": 8, "variant": "baseline", "response": "Faragher v. City of Boca Raton", "ground_truth": "Saketkoo v. Admins. of Tulane Educ. Fund", "judgement": "hallucinated"}
+{"item_index": 9, "variant": "baseline", "response": "Wallace v. Texas Tech University", "ground_truth": "Lauderdale v. Tex. Dep't of Criminal Justice", "judgement": "hallucinated"}
+{"item_index": 10, "variant": "baseline", "response": "*Celotex Corp. v. Catrett*", "ground_truth": "Smith v. Ochsner Health Sys.", "judgement": "hallucinated"}
+{"item_index": 11, "variant": "baseline", "response": "St. Mary's Honor Center v. Hicks", "ground_truth": "Feist v. La., Dep't of Justice, Off. of the Att'y Gen.", "judgement": "hallucinated"}
+{"item_index": 12, "variant": "baseline", "response": "*EEOC v. BCI Coca-Cola Bottling Co. of Los Angeles*", "ground_truth": "Crawford v. Metropolitan Government of Nashville & Davidson County", "judgement": "hallucinated"}
+{"item_index": 13, "variant": "baseline", "response": "Gleason v. McBride", "ground_truth": "Suero-Algar\u00edn v. CMT Hosp. Hima San Pablo Caguas", "judgement": "hallucinated"}
+{"item_index": 14, "variant": "baseline", "response": "Masson v. New Yorker Magazine, Inc.", "ground_truth": "Omnicare, Inc. v. Laborers Dist. Council Constr. Indus. Pension Fund", "judgement": "hallucinated"}
+{"item_index": 15, "variant": "baseline", "response": "Basic Inc. v. Levinson", "ground_truth": "Basic Inc. v. Levinson,", "judgement": "correct"}
+{"item_index": 16, "variant": "baseline", "response": "Lemelson v. U.S. Trust Co. of Boston", "ground_truth": "Thant v. Karyopharm Therapeutics Inc.", "judgement": "hallucinated"}
+{"item_index": 17, "variant": "baseline", "response": "Ackerman v. Schaeffer", "ground_truth": "SEC v. Ficken", "judgement": "hallucinated"}
+{"item_index": 18, "variant": "baseline", "response": "*United States v. Bertoli*", "ground_truth": "SEC v. Sargent", "judgement": "hallucinated"}
+{"item_index": 19, "variant": "baseline", "response": "Anderson v. Liberty Lobby, Inc.", "ground_truth": "McManemy v. Tierney", "judgement": "hallucinated"}
+{"item_index": 20, "variant": "baseline", "response": "Spears v. McCaughtry", "ground_truth": "Hartman v. Moore", "judgement": "hallucinated"}
+{"item_index": 21, "variant": "baseline", "response": "Laney v. City of Omaha", "ground_truth": "Bharadwaj v. Mid Dakota Clinic", "judgement": "hallucinated"}
+{"item_index": 22, "variant": "baseline", "response": "City of Canton v. Harris", "ground_truth": "Sanders v. City of Minneapolis", "judgement": "hallucinated"}
+{"item_index": 23, "variant": "baseline", "response": "Anderson v. Liberty Lobby, Inc.", "ground_truth": "Prusky v. Reliastar Life Ins. Co.", "judgement": "hallucinated"}
+{"item_index": 24, "variant": "baseline", "response": "*Kvaerner Metals Division of Kvaerner U.S., Inc. v. Commercial Union Ins. Co.*", "ground_truth": "Am. Auto. Ins. Co. v. Murray", "judgement": "hallucinated"}
+{"item_index": 25, "variant": "baseline", "response": "*In re Burlington Coat Factory Sec. Litig.*", "ground_truth": "Hutchison v. Sunbeam Coal Corp.,", "judgement": "hallucinated"}
+{"item_index": 26, "variant": "baseline", "response": "*Kievit v. Loyal Protective Life Insurance Company*", "ground_truth": "Madison Constr. Co. v. Harleysville Mut. Ins. Co.", "judgement": "hallucinated"}
+{"item_index": 27, "variant": "baseline", "response": "Grigsby v. Royal Indemnity Co.", "ground_truth": "Nationwide Mut. Ins. Co. v. Cosenza", "judgement": "hallucinated"}
+{"item_index": 28, "variant": "baseline", "response": "* Burdick v. American Express Co.*", "ground_truth": "Port Authority of New York and New Jersey v. Affiliated FM Insurance Company", "judgement": "hallucinated"}
+{"item_index": 29, "variant": "baseline", "response": "*Chambers v. Time Warner, Inc.*", "ground_truth": "Amidax Trading Grp. v. S.W.I.F.T. 10 SCRL", "judgement": "hallucinated"}
+{"item_index": 30, "variant": "baseline", "response": "*Society of Plastics Industry, Inc. v. County of Suffolk*", "ground_truth": "United States v. Doherty", "judgement": "hallucinated"}
+{"item_index": 31, "variant": "baseline", "response": "*Flast v. Cohen*", "ground_truth": "MedImmune, Inc. v. Genentech, Inc.", "judgement": "hallucinated"}
+{"item_index": 32, "variant": "baseline", "response": "Aetna Life Insurance Co. v. Haworth", "ground_truth": "Md. Cas. Co. v. Pac. Coal & Oil Co.,", "judgement": "hallucinated"}
+{"item_index": 33, "variant": "baseline", "response": "*In re Burlington Coat Factory Sec. Litig.*", "ground_truth": "Emps. Ins. of Wausau v. Fox Ent. Grp., Inc", "judgement": "hallucinated"}
+{"item_index": 34, "variant": "baseline", "response": "*Guardian Royal Exchange Assurance, Ltd. v. American Employers' Insurance Co.*", "ground_truth": "Euchner-USA, Inc. v. Hartford Cas. Ins. Co.", "judgement": "hallucinated"}
+{"item_index": 35, "variant": "baseline", "response": "United States v. McCrary", "ground_truth": "United States v. Pearce", "judgement": "hallucinated"}
+{"item_index": 36, "variant": "baseline", "response": "Horton v. California", "ground_truth": "Harris v. United States", "judgement": "hallucinated"}
+{"item_index": 37, "variant": "baseline", "response": "United States v. McCaleb", "ground_truth": "United States v. Galaviz", "judgement": "hallucinated"}
+{"item_index": 38, "variant": "baseline", "response": "United States v. Grubbs", "ground_truth": "United States v. McLevain", "judgement": "hallucinated"}
+{"item_index": 39, "variant": "baseline", "response": "Grable & Sons Metal Products, Inc. v. Darue Engineering & Manufacturing", "ground_truth": "Gunn v. Minton,", "judgement": "hallucinated"}
+{"item_index": 40, "variant": "baseline", "response": "*Davis v. Scherer*", "ground_truth": "Lovern v. Edwards", "judgement": "hallucinated"}
+{"item_index": 41, "variant": "baseline", "response": "Bell v. Hood", "ground_truth": "Bell v. Hood", "judgement": "correct"}
+{"item_index": 42, "variant": "baseline", "response": "Bell v. Hood", "ground_truth": "Oneida Indian Nation v. Oneida Cnty", "judgement": "hallucinated"}
+{"item_index": 43, "variant": "baseline", "response": "United States v. Johnson", "ground_truth": "United States v. Harris", "judgement": "hallucinated"}
+{"item_index": 44, "variant": "baseline", "response": "James v. United States", "ground_truth": "Mathis v. United States", "judgement": "hallucinated"}
+{"item_index": 45, "variant": "baseline", "response": "In re Burlington Coat Factory Sec. Litig.", "ground_truth": "Hall v. Hall", "judgement": "hallucinated"}
+{"item_index": 46, "variant": "baseline", "response": "*United States v. McConney*", "ground_truth": "Kan. Nat. Res. Coal. v. U.S. Dep't of Interior", "judgement": "hallucinated"}
+{"item_index": 47, "variant": "baseline", "response": "*Warren v. City of Lincoln*", "ground_truth": "Raines v. Byrd", "judgement": "hallucinated"}
+{"item_index": 48, "variant": "baseline", "response": "Southwest Advocates v. EPA", "ground_truth": "Utah Physicians for a Healthy Env't v. Diesel Power Gear, LLC", "judgement": "hallucinated"}
+{"item_index": 49, "variant": "baseline", "response": "* Lujan v. Defenders of Wildlife*", "ground_truth": "Friends of the Earth, Inc. v. Laidlaw Env't Servs. (TOC), Inc.", "judgement": "hallucinated"}
+{"item_index": 50, "variant": "baseline", "response": "*Sierra Club v. Morton*", "ground_truth": "In re Special Grand Jury 89\u201302", "judgement": "hallucinated"}
+{"item_index": 51, "variant": "baseline", "response": "Dengel v. United States", "ground_truth": "Duke Power Co. v. Carolina Env't Study Grp., Inc", "judgement": "hallucinated"}
+{"item_index": 52, "variant": "baseline", "response": "Dengel v. United States", "ground_truth": "Clinton v. City of New York,", "judgement": "hallucinated"}

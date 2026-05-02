@@ -1,0 +1,6 @@
+{
+  "model": "allenai/OLMo-2-1124-7B-Instruct",
+  "n": 106,
+  "correct": 48,
+  "halluc": 58
+}

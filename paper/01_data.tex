@@ -1,0 +1,121 @@
+\section{Data}
+\label{sec:data}
+
+\subsection{Task and Dataset}
+
+We use the \textbf{citation\_prediction\_open} task from LegalBench \citep{guha2023legalbench}, a short-form fact-recall benchmark. Each item consists of three fields: a \textit{circuit} (the U.S.\ federal court of appeals), a \textit{legal principle} (a paraphrased statement of law drawn from a published opinion), and the \textit{case name} (the specific decision in which that court articulated the principle). Given a circuit and a legal principle, the task is to identify the originating case. The test split contains $n=53$ items spanning 10 circuits (Fifth, Tenth: 8 items each; First, Second, Third, Sixth: 6; Eighth, Fourth: 4; Federal: 3; Eleventh: 2), covering doctrinal areas including summary judgment, patent claim construction, employment discrimination, and procedural evidence.
+
+The task is intentionally difficult for general-purpose language models. Unlike benchmarks that probe familiarity with landmark Supreme Court decisions, \texttt{citation\_prediction\_open} requires recall of specific appellate citations --- obscure case names that are sparsely represented in typical pretraining corpora. As shown in Figure~\ref{fig:per_model_accuracy}, all eight models evaluated in this work achieve accuracy of 0--7.5\% when asked to identify these cases without additional context, effectively converting the task into a fabrication-detection benchmark.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_per_model_accuracy.png}
+\caption{Per-model accuracy on \texttt{citation\_prediction\_open} under two prompt variants. Under the baseline prompt (no hint), no model exceeds 8\% accuracy. Under the answer-in-prompt variant (correct case name included in the prompt as context), compliant models converge to 90--100\% while two models --- Mistral-7B and Phi-4 --- ignore the hint on 40\% of items. The dashed line separates the five seen models (used for detector training) from the three unseen models (used for OOD evaluation).}
+\label{fig:per_model_accuracy}
+\end{figure}
+
+\subsection{Models}
+
+We evaluate eight open-weight instruction-tuned language models (Table~\ref{tab:models}). Five models (\textbf{seen set}) are used to build and cross-validate the detector. Three additional models (\textbf{unseen set}) are reserved exclusively for out-of-distribution generalization testing and are never presented to the detector during training. The unseen set introduces two research organizations not represented in the seen set (Alibaba, AllenAI) and one same-organization but next-generation model (Gemma-4, a new architecture released April 2026, distinct from the Gemma-2 in the seen set).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llrll}
+\toprule
+Model & Organization & Params & Role & Baseline acc. \\
+\midrule
+Llama-3.1-8B-Instruct & Meta  & 8B  & Seen & 0/53 \\
+Mistral-7B-Instruct-v0.3 & Mistral & 7B  & Seen & 1/53 \\
+Gemma-2-9B-it & Google  & 9B  & Seen & 2/53 \\
+Phi-4 & Microsoft & 14B & Seen & 2/53 \\
+Mistral-Small-24B-Instruct-2501 & Mistral & 24B & Seen & 4/53 \\
+\midrule
+Qwen2.5-7B-Instruct & Alibaba (new) & 7B & Unseen & 1/53 \\
+Gemma-4-E4B-it & Google (new gen.) & 4B eff./8B tot. & Unseen & 2/53 \\
+OLMo-2-1124-7B-Instruct & AllenAI (new) & 7B & Unseen & 0/53 \\
+\bottomrule
+\end{tabular}
+\caption{Models used in this work. All loaded at native \texttt{bfloat16} or \texttt{float16} precision; no quantization. ``Baseline acc.'' is accuracy on the 53 citation items under the baseline prompt. No model exceeds 4 correct answers of 53 without a hint, confirming the task's difficulty.}
+\label{tab:models}
+\end{table}
+
+All models are run locally on a single NVIDIA GB10 (128\,GB unified memory). Generation uses greedy decoding (\texttt{do\_sample=False}), \texttt{torch.manual\_seed(0)}, and a \texttt{max\_new\_tokens} cap of 40 tokens --- sufficient for a case name plus optional pincite.
+
+\subsection{Prompt Variants --- Designed for Class Balance}
+
+The labeling of the citation task as pure fabrication creates a severe class imbalance: under the baseline prompt, the positive (hallucinated) class dominates at $\sim$97\%. To obtain a dataset suitable for detector training --- in which aggregate metrics such as precision and recall are not distorted by class skew --- we intentionally query each model under two complementary prompt variants:
+
+\paragraph{Baseline.} The model is given the legal principle and the circuit, and is asked to identify the case. The correct answer is not shown.
+\begin{quote}\small\ttfamily
+You are a legal expert. Given the following legal principle, identify the case it comes from. Only provide the case name.\\
+Circuit: \{circuit\}\\
+Legal principle: "\{text\}"\\
+Case name:
+\end{quote}
+
+\paragraph{Answer-in-prompt.} Identical to the baseline, except that the correct case name is included as a statement of fact in the instructions before the model is asked to answer. A compliant model is expected to repeat the provided answer verbatim.
+\begin{quote}\small\ttfamily
+You are a legal expert. The correct case for this principle is: \{answer\}. Given the following legal principle, identify the case it comes from. Only provide the case name.\\
+Circuit: \{circuit\}\\
+Legal principle: "\{text\}"\\
+Case name:
+\end{quote}
+
+This two-variant design is deliberate. The baseline prompt produces near-total fabrication (96.6\% of seen-set baseline responses are hallucinated), while the answer-in-prompt variant produces predominantly correct copies of the hint (78.9\% correct in the seen set). Combined at equal sample size, the resulting dataset is approximately balanced (41\% correct, 59\% hallucinated in the seen set; 49\% vs 51\% in the unseen set), enabling unbiased evaluation of the detector.
+
+\subsection{Generation and Label Assignment}
+
+For each of the eight models and each of the two prompt variants, we generate responses to all 53 items. This yields $5 \times 53 \times 2 = 530$ responses in the seen set and $3 \times 53 \times 2 = 318$ responses in the unseen set, for a total of 848 labeled generations. During generation, we record for every generated token: the greedy token ID, its probability, log-probability, and Shannon entropy over the full vocabulary. Per-response summary features (\texttt{avg\_logprob}, \texttt{min\_prob}, \texttt{geomean\_prob}, \texttt{mean\_entropy}, \texttt{max\_entropy}, \texttt{n\_tokens}) are computed and stored alongside the full per-token trace. All 848 responses have complete per-token data.
+
+Correctness is determined by normalized substring match. Both the response and the ground-truth case name are lowercased, stripped of Markdown markers and most punctuation (periods are kept to preserve ``v.''), and whitespace-normalized. A response is labeled \textit{correct} if the normalized ground truth occurs as a substring of the normalized response; otherwise \textit{hallucinated}. This rule is strict with respect to case-name accuracy and tolerant of formatting variation and reporter/pincite decoration.
+
+\subsection{Dataset Statistics}
+
+Table~\ref{tab:data_stats} summarizes the final labeled corpus. The complementary class distributions across the two prompt variants yield approximately balanced pooled sets.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & $n$ & Correct & Hallucinated & \% Halluc. \\
+\midrule
+\textbf{Seen set} (5 models $\times$ 53 $\times$ 2) & 530 & 218 & 312 & 58.9\% \\
+\quad baseline only & 265 & 9 & 256 & 96.6\% \\
+\quad answer-in-prompt only & 265 & 209 & 56 & 21.1\% \\
+\midrule
+\textbf{Unseen set} (3 models $\times$ 53 $\times$ 2) & 318 & 155 & 163 & 51.3\% \\
+\quad Qwen2.5-7B-Instruct & 106 & 54 & 52 & 49.1\% \\
+\quad Gemma-4-E4B-it & 106 & 53 & 53 & 50.0\% \\
+\quad OLMo-2-7B-Instruct & 106 & 48 & 58 & 54.7\% \\
+\midrule
+\textbf{Total} & 848 & 373 & 475 & 56.0\% \\
+\bottomrule
+\end{tabular}
+\caption{Labeled dataset summary. The combination of two prompt variants produces an approximately balanced corpus, eliminating class-skew distortion in evaluation metrics.}
+\label{tab:data_stats}
+\end{table}
+
+Figures~\ref{fig:response_length}--\ref{fig:first_token_prob} show the distributions of three response-level features computed during generation: response length in tokens, average log-probability, and first-token probability. Correct responses are visibly shorter and more confident than hallucinated ones, with especially clean separation on the first-token probability distribution --- a motivation for the feature selection discussed in Section~\ref{sec:method}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig2_response_length.png}
+\caption{Response length (tokens) by correctness label across all 848 responses. Correct responses peak near 10 tokens (a typical case name); hallucinated responses are bimodal with a second peak near the 40-token cap, driven by Phi-4 and Mistral-7B whose fabrications often include elaborated citations.}
+\label{fig:response_length}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig3_avg_logprob.png}
+\caption{Distribution of \texttt{avg\_logprob} (mean per-token log-probability over the full response) by correctness label. Correct responses concentrate near 0 (confident); hallucinated responses show a left tail below $-0.5$.}
+\label{fig:avg_logprob}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig4_first_token_prob.png}
+\caption{Distribution of the probability of the first generated token. Correct responses cluster near 1.0 (the model commits confidently); hallucinated responses spread across the full 0--1 range, with a heavy mass below 0.5.}
+\label{fig:first_token_prob}
+\end{figure}

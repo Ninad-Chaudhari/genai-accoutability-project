@@ -1,0 +1,296 @@
+{
+  "targets": [
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "settings": {
+    "train_cv_5fold": {
+      "recall_80": {
+        "threshold": 0.7296316590973974,
+        "fpr": 0.078,
+        "fnr": 0.1987,
+        "precision": 0.9363,
+        "recall": 0.8013,
+        "tp": 250,
+        "fp": 17,
+        "fn": 62,
+        "tn": 201
+      },
+      "recall_85": {
+        "threshold": 0.5861079258127555,
+        "fpr": 0.1101,
+        "fnr": 0.141,
+        "precision": 0.9178,
+        "recall": 0.859,
+        "tp": 268,
+        "fp": 24,
+        "fn": 44,
+        "tn": 194
+      },
+      "recall_90": {
+        "threshold": 0.4174396563907587,
+        "fpr": 0.1743,
+        "fnr": 0.0962,
+        "precision": 0.8812,
+        "recall": 0.9038,
+        "tp": 282,
+        "fp": 38,
+        "fn": 30,
+        "tn": 180
+      },
+      "recall_95": {
+        "threshold": 0.28320182363988294,
+        "fpr": 0.289,
+        "fnr": 0.0481,
+        "precision": 0.825,
+        "recall": 0.9519,
+        "tp": 297,
+        "fp": 63,
+        "fn": 15,
+        "tn": 155
+      },
+      "recall_99": {
+        "threshold": 0.15749185710965352,
+        "fpr": 0.4174,
+        "fnr": 0.0096,
+        "precision": 0.7725,
+        "recall": 0.9904,
+        "tp": 309,
+        "fp": 91,
+        "fn": 3,
+        "tn": 127
+      }
+    },
+    "group_cv_by_model": {
+      "recall_80": {
+        "threshold": 0.7218818698359629,
+        "fpr": 0.078,
+        "fnr": 0.1987,
+        "precision": 0.9363,
+        "recall": 0.8013,
+        "tp": 250,
+        "fp": 17,
+        "fn": 62,
+        "tn": 201
+      },
+      "recall_85": {
+        "threshold": 0.583379822340119,
+        "fpr": 0.1147,
+        "fnr": 0.1474,
+        "precision": 0.9141,
+        "recall": 0.8526,
+        "tp": 266,
+        "fp": 25,
+        "fn": 46,
+        "tn": 193
+      },
+      "recall_90": {
+        "threshold": 0.3935567866738461,
+        "fpr": 0.1789,
+        "fnr": 0.0994,
+        "precision": 0.8781,
+        "recall": 0.9006,
+        "tp": 281,
+        "fp": 39,
+        "fn": 31,
+        "tn": 179
+      },
+      "recall_95": {
+        "threshold": 0.24989417323274535,
+        "fpr": 0.3028,
+        "fnr": 0.0481,
+        "precision": 0.8182,
+        "recall": 0.9519,
+        "tp": 297,
+        "fp": 66,
+        "fn": 15,
+        "tn": 152
+      },
+      "recall_99": {
+        "threshold": 0.1436628538183508,
+        "fpr": 0.4587,
+        "fnr": 0.0096,
+        "precision": 0.7555,
+        "recall": 0.9904,
+        "tp": 309,
+        "fp": 100,
+        "fn": 3,
+        "tn": 118
+      }
+    },
+    "ood_qwen2.5_7b": {
+      "recall_80": {
+        "threshold": 0.19434315049750223,
+        "fpr": 0.0185,
+        "fnr": 0.0192,
+        "precision": 0.9808,
+        "recall": 0.9808,
+        "tp": 51,
+        "fp": 1,
+        "fn": 1,
+        "tn": 53
+      },
+      "recall_85": {
+        "threshold": 0.19434315049750223,
+        "fpr": 0.0185,
+        "fnr": 0.0192,
+        "precision": 0.9808,
+        "recall": 0.9808,
+        "tp": 51,
+        "fp": 1,
+        "fn": 1,
+        "tn": 53
+      },
+      "recall_90": {
+        "threshold": 0.19434315049750223,
+        "fpr": 0.0185,
+        "fnr": 0.0192,
+        "precision": 0.9808,
+        "recall": 0.9808,
+        "tp": 51,
+        "fp": 1,
+        "fn": 1,
+        "tn": 53
+      },
+      "recall_95": {
+        "threshold": 0.19434315049750223,
+        "fpr": 0.0185,
+        "fnr": 0.0192,
+        "precision": 0.9808,
+        "recall": 0.9808,
+        "tp": 51,
+        "fp": 1,
+        "fn": 1,
+        "tn": 53
+      },
+      "recall_99": {
+        "threshold": 0.06722649520742742,
+        "fpr": 0.4444,
+        "fnr": 0.0,
+        "precision": 0.6842,
+        "recall": 1.0,
+        "tp": 52,
+        "fp": 24,
+        "fn": 0,
+        "tn": 30
+      }
+    },
+    "ood_gemma_4_e4b": {
+      "recall_80": {
+        "threshold": 0.26148089175221023,
+        "fpr": 0.0189,
+        "fnr": 0.0566,
+        "precision": 0.9804,
+        "recall": 0.9434,
+        "tp": 50,
+        "fp": 1,
+        "fn": 3,
+        "tn": 52
+      },
+      "recall_85": {
+        "threshold": 0.26148089175221023,
+        "fpr": 0.0189,
+        "fnr": 0.0566,
+        "precision": 0.9804,
+        "recall": 0.9434,
+        "tp": 50,
+        "fp": 1,
+        "fn": 3,
+        "tn": 52
+      },
+      "recall_90": {
+        "threshold": 0.26148089175221023,
+        "fpr": 0.0189,
+        "fnr": 0.0566,
+        "precision": 0.9804,
+        "recall": 0.9434,
+        "tp": 50,
+        "fp": 1,
+        "fn": 3,
+        "tn": 52
+      },
+      "recall_95": {
+        "threshold": 0.12192494208561065,
+        "fpr": 0.0943,
+        "fnr": 0.0377,
+        "precision": 0.9107,
+        "recall": 0.9623,
+        "tp": 51,
+        "fp": 5,
+        "fn": 2,
+        "tn": 48
+      },
+      "recall_99": {
+        "threshold": 0.07627861149208626,
+        "fpr": 0.3208,
+        "fnr": 0.0,
+        "precision": 0.7571,
+        "recall": 1.0,
+        "tp": 53,
+        "fp": 17,
+        "fn": 0,
+        "tn": 36
+      }
+    },
+    "ood_olmo2_7b": {
+      "recall_80": {
+        "threshold": 0.8505921768325118,
+        "fpr": 0.0,
+        "fnr": 0.1724,
+        "precision": 1.0,
+        "recall": 0.8276,
+        "tp": 48,
+        "fp": 0,
+        "fn": 10,
+        "tn": 48
+      },
+      "recall_85": {
+        "threshold": 0.43271903435841297,
+        "fpr": 0.0208,
+        "fnr": 0.0517,
+        "precision": 0.9821,
+        "recall": 0.9483,
+        "tp": 55,
+        "fp": 1,
+        "fn": 3,
+        "tn": 47
+      },
+      "recall_90": {
+        "threshold": 0.43271903435841297,
+        "fpr": 0.0208,
+        "fnr": 0.0517,
+        "precision": 0.9821,
+        "recall": 0.9483,
+        "tp": 55,
+        "fp": 1,
+        "fn": 3,
+        "tn": 47
+      },
+      "recall_95": {
+        "threshold": 0.25017592770538855,
+        "fpr": 0.0417,
+        "fnr": 0.0172,
+        "precision": 0.9661,
+        "recall": 0.9828,
+        "tp": 57,
+        "fp": 2,
+        "fn": 1,
+        "tn": 46
+      },
+      "recall_99": {
+        "threshold": 0.13101862141033868,
+        "fpr": 0.1458,
+        "fnr": 0.0,
+        "precision": 0.8923,
+        "recall": 1.0,
+        "tp": 58,
+        "fp": 7,
+        "fn": 0,
+        "tn": 41
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "model": "gemma_2_9b",
+  "hf_id": "google/gemma-2-9b-it",
+  "load_sec": 6.45,
+  "runs": [
+    {
+      "dataset": "rule_qa",
+      "variant": "baseline",
+      "n": 50,
+      "sec": 403.06
+    },
+    {
+      "dataset": "rule_qa",
+      "variant": "na_aware",
+      "n": 50,
+      "sec": 275.09
+    },
+    {
+      "dataset": "citation_prediction_open",
+      "variant": "baseline",
+      "n": 53,
+      "sec": 83.5
+    },
+    {
+      "dataset": "citation_prediction_open",
+      "variant": "na_aware",
+      "n": 53,
+      "sec": 50.48
+    }
+  ],
+  "finished_at": "2026-04-20T01:32:02.514734Z"
+}

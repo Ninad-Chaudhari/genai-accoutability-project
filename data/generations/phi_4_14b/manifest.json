@@ -1,0 +1,32 @@
+{
+  "model": "phi_4_14b",
+  "hf_id": "microsoft/phi-4",
+  "load_sec": 8.37,
+  "runs": [
+    {
+      "dataset": "rule_qa",
+      "variant": "baseline",
+      "n": 50,
+      "sec": 993.2
+    },
+    {
+      "dataset": "rule_qa",
+      "variant": "na_aware",
+      "n": 50,
+      "sec": 789.65
+    },
+    {
+      "dataset": "citation_prediction_open",
+      "variant": "baseline",
+      "n": 53,
+      "sec": 257.25
+    },
+    {
+      "dataset": "citation_prediction_open",
+      "variant": "na_aware",
+      "n": 53,
+      "sec": 182.86
+    }
+  ],
+  "finished_at": "2026-04-20T02:09:14.188383Z"
+}

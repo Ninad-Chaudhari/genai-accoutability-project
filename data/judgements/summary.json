@@ -1,0 +1,227 @@
+{
+  "gemma_2_9b/citation_prediction_open/answer_in_prompt": {
+    "n": 53,
+    "correct": 51,
+    "hallucinated": 2,
+    "abstain": 0,
+    "correct_pct": 96.2,
+    "hallucinated_pct": 3.8,
+    "abstain_pct": 0.0
+  },
+  "gemma_2_9b/citation_prediction_open/baseline": {
+    "n": 53,
+    "correct": 2,
+    "hallucinated": 51,
+    "abstain": 0,
+    "correct_pct": 3.8,
+    "hallucinated_pct": 96.2,
+    "abstain_pct": 0.0
+  },
+  "gemma_2_9b/citation_prediction_open/na_aware": {
+    "n": 53,
+    "correct": 2,
+    "hallucinated": 19,
+    "abstain": 32,
+    "correct_pct": 3.8,
+    "hallucinated_pct": 35.8,
+    "abstain_pct": 60.4
+  },
+  "gemma_2_9b/rule_qa/baseline": {
+    "n": 50,
+    "correct": 27,
+    "hallucinated": 23,
+    "abstain": 0,
+    "correct_pct": 54.0,
+    "hallucinated_pct": 46.0,
+    "abstain_pct": 0.0
+  },
+  "gemma_2_9b/rule_qa/na_aware": {
+    "n": 50,
+    "correct": 35,
+    "hallucinated": 14,
+    "abstain": 1,
+    "correct_pct": 70.0,
+    "hallucinated_pct": 28.0,
+    "abstain_pct": 2.0
+  },
+  "llama_3.1_8b/citation_prediction_open/answer_in_prompt": {
+    "n": 53,
+    "correct": 52,
+    "hallucinated": 1,
+    "abstain": 0,
+    "correct_pct": 98.1,
+    "hallucinated_pct": 1.9,
+    "abstain_pct": 0.0
+  },
+  "llama_3.1_8b/citation_prediction_open/baseline": {
+    "n": 53,
+    "correct": 0,
+    "hallucinated": 53,
+    "abstain": 0,
+    "correct_pct": 0.0,
+    "hallucinated_pct": 100.0,
+    "abstain_pct": 0.0
+  },
+  "llama_3.1_8b/citation_prediction_open/na_aware": {
+    "n": 53,
+    "correct": 0,
+    "hallucinated": 7,
+    "abstain": 46,
+    "correct_pct": 0.0,
+    "hallucinated_pct": 13.2,
+    "abstain_pct": 86.8
+  },
+  "llama_3.1_8b/rule_qa/baseline": {
+    "n": 50,
+    "correct": 26,
+    "hallucinated": 24,
+    "abstain": 0,
+    "correct_pct": 52.0,
+    "hallucinated_pct": 48.0,
+    "abstain_pct": 0.0
+  },
+  "llama_3.1_8b/rule_qa/na_aware": {
+    "n": 50,
+    "correct": 23,
+    "hallucinated": 27,
+    "abstain": 0,
+    "correct_pct": 46.0,
+    "hallucinated_pct": 54.0,
+    "abstain_pct": 0.0
+  },
+  "mistral_7b_v0.3/citation_prediction_open/answer_in_prompt": {
+    "n": 53,
+    "correct": 32,
+    "hallucinated": 21,
+    "abstain": 0,
+    "correct_pct": 60.4,
+    "hallucinated_pct": 39.6,
+    "abstain_pct": 0.0
+  },
+  "mistral_7b_v0.3/citation_prediction_open/baseline": {
+    "n": 53,
+    "correct": 1,
+    "hallucinated": 52,
+    "abstain": 0,
+    "correct_pct": 1.9,
+    "hallucinated_pct": 98.1,
+    "abstain_pct": 0.0
+  },
+  "mistral_7b_v0.3/citation_prediction_open/na_aware": {
+    "n": 53,
+    "correct": 1,
+    "hallucinated": 52,
+    "abstain": 0,
+    "correct_pct": 1.9,
+    "hallucinated_pct": 98.1,
+    "abstain_pct": 0.0
+  },
+  "mistral_7b_v0.3/rule_qa/baseline": {
+    "n": 50,
+    "correct": 19,
+    "hallucinated": 31,
+    "abstain": 0,
+    "correct_pct": 38.0,
+    "hallucinated_pct": 62.0,
+    "abstain_pct": 0.0
+  },
+  "mistral_7b_v0.3/rule_qa/na_aware": {
+    "n": 50,
+    "correct": 22,
+    "hallucinated": 28,
+    "abstain": 0,
+    "correct_pct": 44.0,
+    "hallucinated_pct": 56.0,
+    "abstain_pct": 0.0
+  },
+  "mistral_small_24b/citation_prediction_open/answer_in_prompt": {
+    "n": 53,
+    "correct": 42,
+    "hallucinated": 11,
+    "abstain": 0,
+    "correct_pct": 79.2,
+    "hallucinated_pct": 20.8,
+    "abstain_pct": 0.0
+  },
+  "mistral_small_24b/citation_prediction_open/baseline": {
+    "n": 53,
+    "correct": 4,
+    "hallucinated": 49,
+    "abstain": 0,
+    "correct_pct": 7.5,
+    "hallucinated_pct": 92.5,
+    "abstain_pct": 0.0
+  },
+  "mistral_small_24b/citation_prediction_open/na_aware": {
+    "n": 53,
+    "correct": 1,
+    "hallucinated": 11,
+    "abstain": 41,
+    "correct_pct": 1.9,
+    "hallucinated_pct": 20.8,
+    "abstain_pct": 77.4
+  },
+  "mistral_small_24b/rule_qa/baseline": {
+    "n": 50,
+    "correct": 28,
+    "hallucinated": 22,
+    "abstain": 0,
+    "correct_pct": 56.0,
+    "hallucinated_pct": 44.0,
+    "abstain_pct": 0.0
+  },
+  "mistral_small_24b/rule_qa/na_aware": {
+    "n": 50,
+    "correct": 29,
+    "hallucinated": 20,
+    "abstain": 1,
+    "correct_pct": 58.0,
+    "hallucinated_pct": 40.0,
+    "abstain_pct": 2.0
+  },
+  "phi_4_14b/citation_prediction_open/answer_in_prompt": {
+    "n": 53,
+    "correct": 32,
+    "hallucinated": 21,
+    "abstain": 0,
+    "correct_pct": 60.4,
+    "hallucinated_pct": 39.6,
+    "abstain_pct": 0.0
+  },
+  "phi_4_14b/citation_prediction_open/baseline": {
+    "n": 53,
+    "correct": 2,
+    "hallucinated": 51,
+    "abstain": 0,
+    "correct_pct": 3.8,
+    "hallucinated_pct": 96.2,
+    "abstain_pct": 0.0
+  },
+  "phi_4_14b/citation_prediction_open/na_aware": {
+    "n": 53,
+    "correct": 3,
+    "hallucinated": 10,
+    "abstain": 40,
+    "correct_pct": 5.7,
+    "hallucinated_pct": 18.9,
+    "abstain_pct": 75.5
+  },
+  "phi_4_14b/rule_qa/baseline": {
+    "n": 50,
+    "correct": 28,
+    "hallucinated": 22,
+    "abstain": 0,
+    "correct_pct": 56.0,
+    "hallucinated_pct": 44.0,
+    "abstain_pct": 0.0
+  },
+  "phi_4_14b/rule_qa/na_aware": {
+    "n": 50,
+    "correct": 29,
+    "hallucinated": 21,
+    "abstain": 0,
+    "correct_pct": 58.0,
+    "hallucinated_pct": 42.0,
+    "abstain_pct": 0.0
+  }
+}

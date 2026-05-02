@@ -1,0 +1,28 @@
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Sampling-Based Hallucination Detection}
+
+SelfCheckGPT \citep{manakul2023selfcheckgpt} detects hallucinations by sampling $N \approx 20$ additional responses at non-zero temperature and measuring whether the original response's claims are consistent with the sampled responses, using either BERTScore, entailment classifiers, or QA-style sanity checks. Its strength is a flexible black-box interface: it works on any model that can be sampled. Its weakness is that 20 additional forward passes per generation is prohibitive for many deployment settings, and consistency-of-sampling does not distinguish between a model that is confidently wrong and a model that is variably right.
+
+Semantic-entropy-based detection \citep{farquhar2024} samples $N = 5$ to $N = 10$ responses, clusters them by semantic equivalence (using an NLI model), and reports the entropy of the cluster distribution. The approach improves over raw sampling variance by accounting for paraphrasing, and is near-state-of-the-art on factoid QA benchmarks. It inherits SelfCheckGPT's multiplicative compute cost.
+
+Our method sits at the opposite end of the compute spectrum: a single forward pass is required --- the same one the generator already performed --- and all features are read off the existing per-token probability outputs. The tradeoff is that we only catch hallucinations that manifest as low-confidence tokens; confident fabrications (where the sampled responses would likely also be confidently wrong) are missed by our method as they would be by SelfCheckGPT when variance happens to be low across samples.
+
+\subsection{Probe-Based and Internal-State Detection}
+
+A second line of work trains classifiers on a model's hidden states to flag factually incorrect outputs. These ``probes'' achieve high accuracy on specific model-dataset pairs but are tied to the representational geometry of the model on which they were trained, requiring costly relabelling and retraining for each new architecture. Because they consume hidden activations (not just the next-token distribution), they are also incompatible with closed-source models accessed only through a generation API.
+
+Our method bypasses both limitations: no training of any new classifier on the target model is needed (the 3-feature LogReg is trained once on our 5-model corpus and frozen), and only the natively exposed token probabilities are required.
+
+\subsection{Token-Probability Signals}
+
+The observation that token probabilities correlate with factual correctness is well-established in the calibration literature and has been used as a single-feature baseline in many hallucination-detection papers. Prior work typically reports average log-probability (\texttt{avg\_logprob}) or minimum token probability (\texttt{min\_prob}) alone, and finds that the signal is weak in isolation (AUROC commonly 0.6--0.75 on open-ended QA). Our contribution here is showing that (i) on short factual-recall tasks, a single feature can reach AUROC 0.90 on its own, and (ii) combining three complementary features --- overall confidence, response length, and commitment confidence at the first content token --- produces a measurably better detector than any single feature (AUROC 0.94) with no multicollinearity issues (all VIFs below 2). The ``commitment confidence'' feature, \texttt{first\_token\_prob}, is to our knowledge not previously isolated as a distinct signal; its value derives from the observation that the model's uncertainty about which specific answer to produce is concentrated at the first content token, after which generation becomes locally fluent.
+
+\subsection{Legal Hallucination Specifically}
+
+Stanford RegLab's audit of commercial legal AI tools \citep{magesh2024} found hallucination rates of 17--33\% on benchmark queries, despite these tools using retrieval-augmented generation over curated legal corpora. Their finding motivates the need for a cheap detection layer that is independent of the generator's retrieval pipeline --- precisely the role our method is designed to fill. LegalBench \citep{guha2023legalbench} provides the benchmark infrastructure on which our work operates; we use its \texttt{citation\_prediction\_open} task because (a) it asks for a specific verifiable entity (a case name) and (b) it targets circuit-court cases that are underrepresented in general pretraining corpora, producing a natural fabrication rate of $>$96\% across the eight models we tested.
+
+\subsection{Positioning}
+
+We position our method as the simplest viable point on the detection spectrum: three features, a linear classifier, one forward pass. Sampling-based methods remain the correct choice when compute is abundant and open-ended generation is the target. Probe-based methods remain the correct choice when a fixed model can be retrained against. Our contribution is a well-characterized detector for the regime in which neither is available --- cheap, transferable, interpretable --- with an honest accounting of where it fails (confident famous-case substitution; see Section~\ref{sec:results:failures}).

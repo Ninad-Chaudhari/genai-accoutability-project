@@ -1,0 +1,32 @@
+{
+  "model": "mistral_small_24b",
+  "hf_id": "mistralai/Mistral-Small-24B-Instruct-2501",
+  "load_sec": 20.02,
+  "runs": [
+    {
+      "dataset": "rule_qa",
+      "variant": "baseline",
+      "n": 50,
+      "sec": 1271.64
+    },
+    {
+      "dataset": "rule_qa",
+      "variant": "na_aware",
+      "n": 50,
+      "sec": 971.0
+    },
+    {
+      "dataset": "citation_prediction_open",
+      "variant": "baseline",
+      "n": 53,
+      "sec": 140.15
+    },
+    {
+      "dataset": "citation_prediction_open",
+      "variant": "na_aware",
+      "n": 53,
+      "sec": 52.25
+    }
+  ],
+  "finished_at": "2026-04-20T02:50:09.667002Z"
+}

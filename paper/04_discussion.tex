@@ -1,0 +1,35 @@
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\subsection{Summary of Findings}
+
+We built and evaluated a 3-feature logistic-regression detector for hallucinated legal citations using only the per-token probabilities that a generator already computes during greedy decoding. On 530 responses from five open-weight models, the detector achieves AUROC 0.938 under 5-fold cross-validation and 0.935 under leave-one-model-out group cross-validation. On three held-out models that are never seen during training or feature selection --- Qwen2.5-7B, Gemma-4-E4B-it (released after our method was fixed), and OLMo-2-7B --- the detector achieves AUROC 0.981, 0.984, and 0.994 respectively, with all permutation $p$-values below 0.001 and 95\% bootstrap confidence-interval lower bounds at or above 0.95.
+
+Three features account for this performance. \texttt{avg\_logprob} captures overall per-token confidence; \texttt{first\_token\_prob} captures the model's commitment confidence at the answer-selection moment; and \texttt{n\_tokens} captures response-shape differences (correct responses tend to be short and direct, while fabrications elaborate). An exhaustive search over all 127 non-empty feature subsets (Figure~\ref{fig:subset_auroc}) confirms that AUROC peaks at exactly three features and declines when redundant ones are added.
+
+The method is cheap: zero additional forward passes over what the generator already performs, three floating-point features per response, and a linear classifier whose coefficients fit in four numbers (Table~\ref{tab:coefs}). This makes it deployable as an inline filter on any generation pipeline that exposes token probabilities.
+
+\subsection{Limitations}
+
+\paragraph{Confident substitution of famous cases is a hard ceiling.}
+Of 475 hallucinations in our corpus, the detector misclassifies 57 ($12\%$). Eight of the ten most-confident misses (Table~\ref{tab:failures}) share a common structure: the model substitutes a famous SCOTUS landmark (Anderson v.\ Liberty Lobby; Connick v.\ Myers; Monell v.\ Dept.\ of Social Services) for the specific circuit-court case asked about. Because the substituted name is a case the model genuinely knows, its per-token probabilities remain high throughout the response; no probability-based signal could distinguish these from correct answers without external knowledge. This is a ceiling of the self-confidence approach, not a bug to fix within the same framework.
+
+\paragraph{The method does not transfer to long-form generation.}
+Our earlier experiments (not reported in the main tables) on the LegalBench \texttt{rule\_qa} task, which asks for paragraph-length answers, found AUROC near 0.5 for the same three-feature detector. Paragraph responses have $\sim 100$ tokens, of which only a handful correspond to factual commitments; response-level aggregate features therefore dilute the signal. Extending the method to long form would require per-entity or per-sentence decomposition of the response before scoring, which we leave to future work.
+
+\paragraph{Single task, single dataset.}
+We train and evaluate on LegalBench's \texttt{citation\_prediction\_open} (53 items). The task is narrow by design --- short factual-recall questions where the answer is a specific named entity --- and generalization to other fact-recall domains (medical diagnosis, biographical facts, technical citations) is untested. That said, the mechanism is task-agnostic and the feature set has no legal-specific structure; we expect comparable performance on similar short-form entity-recall benchmarks.
+
+\paragraph{Labeling relies on normalized substring match.}
+Our correctness labeling (Section~\ref{sec:data}) labels as ``hallucinated'' any response whose normalized form does not contain the ground-truth case name. This causes a small number of false negatives when the model correctly identifies the case but expands abbreviations (``Rest.\''~$\to$~``Restaurant'') or drops affiliation suffixes. Entries 7 and 8 in Table~\ref{tab:failures} are examples. A more sophisticated similarity metric would reduce the effective miss rate from 12\% to approximately 11\%.
+
+\paragraph{Generalization is demonstrated on three unseen models, not proven on an arbitrary model.}
+Our OOD evaluation covers three independent organizations (Alibaba, Google, AllenAI). The consistency of results across these three ($\text{AUROC} \in [0.981, 0.994]$) is strong evidence of model-family-invariant signal, but not a proof that every future model will fall in this range. We expect the method's performance to track the compliant-model cluster characterized in Section~\ref{sec:results} (Llama, Gemma, Qwen, OLMo) and to degrade on prior-dominant models of the Mistral-7B type that produce confident fabrications regardless of context; fortunately, such models are less common in recent releases and easy to identify at deployment time by measuring calibration on held-out known answers.
+
+\subsection{Future Work}
+
+Three directions immediately follow from this study. First, extending the method to long-form generation via per-entity decomposition: given a response, extract factual entities (case names, statute numbers, dates) by regex or named-entity recognition, map each entity to its token span, and score each span with the same three-feature detector. The feature scales (per-entity length, local first-token probability) translate naturally. Second, combining our cheap first-line detector with a slower second-line verifier (retrieval against a legal-case database, or a cross-model NLI classifier) in a cascade, using our detector's $P(\text{halluc})$ as the triage score. Third, measuring whether our method's performance tracks calibration more broadly: a model with well-calibrated per-token probabilities should be both more honest and easier to audit, and the detector's AUROC could be used as a model-card metric for calibration on factual-recall tasks.
+
+\subsection{Conclusion}
+
+A three-feature linear classifier --- average log-probability, response length, and first-token probability, all read off the generator's own forward pass --- detects hallucinated legal citations at AUROC 0.94 on a labeled training corpus and AUROC 0.98 on three completely unseen models. The method is cheap, transferable across model families, and interpretable: reading off which feature drove any given flag is a matter of inspecting three coefficients. It does not replace retrieval-augmented verification or sampling-based consistency checks, but at zero additional inference cost it catches 95\% of hallucinations with false-alarm rates below 10\% on held-out models --- a deployment-useful first line of defense for any legal-drafting pipeline.

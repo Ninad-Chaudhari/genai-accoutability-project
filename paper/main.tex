@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{amsmath, amssymb}
+\usepackage{natbib}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true, citecolor=blue, linkcolor=blue, urlcolor=blue}
+\titleformat{\section}{\large\bfseries}{\thesection\ }{0.4em}{}[\titlerule]
+\titleformat{\subsection}{\bfseries}{\thesubsection\ }{0.4em}{}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+
+\title{Unmasking Overconfidence: A Three-Feature, Single-Forward-Pass Hallucination Detector for Legal Citation Generation}
+\author{
+    \textbf{Ninad Chaudhari} \\ Net ID: nac8810 \and
+    \textbf{QianCheng Ma} \\ Net ID: qm2016 \and
+    \textbf{Kavisca Kuruparanantha} \\ Net ID: kk4136
+}
+\date{April 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Legal language models routinely fabricate case citations --- a failure that has led to court sanctions, corrected conference papers, and documented hallucination rates of 17--33\% in commercial retrieval-augmented legal tools. Existing detection methods either require $N=5$ to $N=20$ additional forward passes per query (SelfCheckGPT, semantic entropy) or require training classifiers on hidden activations that do not transfer across model architectures. We present a detector that uses only three features --- average log-probability, response length, and first-token probability --- computed at zero marginal compute from the generator's own greedy decoding. On LegalBench's \texttt{citation\_prediction\_open} task with 848 responses from eight open-weight instruction-tuned models, a logistic regression over these features achieves AUROC 0.938 [95\% bootstrap CI: 0.916, 0.956] under leave-one-model-out cross-validation on five seen models, and AUROC 0.981--0.994 on three unseen models spanning Alibaba, Google (Gemma-4, April 2026), and AllenAI. All permutation $p$-values are below 0.001. At a recall target of 95\%, false-positive rates on the three unseen models are 1.8\%, 9.4\%, and 4.2\%. The detector's dominant failure mode is confident substitution of famous landmark cases (e.g., \textit{Anderson v.\ Liberty Lobby, Inc.}) for specific circuit-court citations, which we document and characterize as a ceiling of self-confidence-based detection. Code, data, and scripts are released in a self-contained reproducibility package.
+\end{abstract}
+
+\input{00_intro}
+\input{00b_related}
+\input{01_data}
+\input{02_method}
+\input{03_results}
+\input{04_discussion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

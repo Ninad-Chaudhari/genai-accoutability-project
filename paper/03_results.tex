@@ -1,0 +1,134 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Detector Performance}
+\label{sec:results:headline}
+
+Table~\ref{tab:headline} reports detector performance across the three evaluation settings defined in Section~\ref{sec:method:eval}. The detector achieves AUROC $\ge 0.93$ under both within-distribution settings and $\ge 0.98$ on every out-of-distribution model, with all permutation $p$-values at the floor of $p < 0.001$.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Setting & $n$ & AUROC & 95\% CI & $p$ & F1* & Prec. & Rec. \\
+\midrule
+Training 5-fold CV (seen)    & 530 & 0.938 & [0.916, 0.956] & $<$0.001 & 0.893 & 0.845 & 0.946 \\
+Group-CV by model (seen)      & 530 & 0.935 & [0.913, 0.956] & $<$0.001 & 0.892 & 0.886 & 0.897 \\
+\midrule
+\textbf{Qwen2.5-7B} (OOD)      & 106 & 0.981 & [0.951, 1.000] & $<$0.001 & 0.981 & 0.981 & 0.981 \\
+\textbf{Gemma-4-E4B-it} (OOD)  & 106 & 0.984 & [0.959, 0.999] & $<$0.001 & 0.962 & 0.980 & 0.943 \\
+\textbf{OLMo-2-7B} (OOD)       & 106 & 0.994 & [0.982, 1.000] & $<$0.001 & 0.974 & 0.966 & 0.983 \\
+\bottomrule
+\end{tabular}
+\caption{Detector performance across three evaluation settings. ``F1*'' is F1 at the best operating point. ``Prec.'' and ``Rec.'' are measured at the same best-F1 threshold. All $p$-values are from 1{,}000 label-permutations; the minimum reportable value is $1/1{,}001 \approx 0.001$. CIs are 95\% bootstrap percentile intervals over 1{,}000 resamples. The detector is fit on the full seen set (530 rows) for the three OOD rows; the OOD sets are never used for training, scaling, or feature selection.}
+\label{tab:headline}
+\end{table}
+
+Three points summarize the table. First, random and group-CV AUROCs on the seen set differ by only $0.003$: the classifier is not exploiting model-specific idiosyncrasies, as performance barely changes when evaluating on held-out models from the seen set. Second, AUROC \emph{rises} from the seen-set evaluations (0.94) to the OOD evaluations (0.98--0.99). This is not an artifact of easier positive/negative separation in the OOD sets --- class balance is similar (49--55\% hallucinated) --- but reflects that two of the three OOD models (Qwen, OLMo-2) happen to exhibit cleaner probability signals than Mistral-7B in the training set, whose high-confidence fabrications drive much of the seen-set residual error. Third, bootstrap CIs are tight (widths of 0.04--0.05) and no lower bound falls below 0.91, ruling out statistical flukes.
+
+Figure~\ref{fig:roc_curves} plots the ROC curve for each of the five evaluation settings on a single axis. The two seen-set curves (blue, orange) trace similar shapes at AUROC $\approx 0.94$; the three OOD curves (green, red, purple) hug the top-left corner, reflecting near-perfect separation. Under the strict deployment-relevant target of recall $\ge 95\%$ (i.e., catch 19 of every 20 hallucinations), all three OOD curves stay at FPR $\le 0.10$, while the seen-set curves climb to FPR $\approx 0.30$ --- a pattern that sets up the operating-point analysis in Section~\ref{sec:results:operating}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/fig9_roc_curves.png}
+\caption{ROC curves for all five evaluation settings overlaid. The two seen-set curves (training 5-fold and leave-one-model-out group CV) are nearly identical, indicating the classifier is not exploiting within-model regularities. The three OOD curves (Qwen2.5-7B, Gemma-4-E4B, OLMo-2-7B) reach recall $> 0.95$ at FPR below 0.10.}
+\label{fig:roc_curves}
+\end{figure}
+
+\paragraph{Interpreting the confidence intervals.}
+Figure~\ref{fig:bootstrap_dist} visualizes the bootstrap distribution underlying each confidence interval in Table~\ref{tab:headline}. Each panel plots 1{,}000 AUROC values computed from resampling (with replacement) the predictions $(\hat{p}_i, y_i)$ on that evaluation set. The observed AUROC (solid vertical line) sits centrally within each distribution, and the dashed lines marking the 2.5th and 97.5th percentiles (the 95\% CI) are tight. For the OOD panels, the upper tail of the distribution frequently reaches 1.000: with only 106 responses per OOD set, a minority of bootstrap resamples produce perfect separation, which is the source of the CI upper bounds of 1.0 in Table~\ref{tab:headline}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig7_bootstrap_auroc.png}
+\caption{Bootstrap distribution of AUROC for each evaluation setting (1{,}000 resamples with replacement per setting). Solid black line: observed AUROC. Dashed lines: 2.5th and 97.5th percentiles (95\% CI). Distributions are tight around the observed value in every setting; CIs are narrow (widths 0.04--0.05) with no lower bound below 0.91.}
+\label{fig:bootstrap_dist}
+\end{figure}
+
+\paragraph{Interpreting the $p$-values.}
+Figure~\ref{fig:perm_null} visualizes the permutation-null distributions underlying each $p$-value. Under random label permutation (blue/orange/green/red/purple histograms, by setting), AUROC concentrates around 0.5 as expected for a classifier with no signal. The observed AUROC (red vertical line) sits far in the upper tail of every null distribution --- so far that no permutation replicate in any setting reached it. Consequently every $p$-value is at the floor $p < 1/1{,}001 \approx 0.001$, reported in the upper-right of each panel.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig8_permutation_null.png}
+\caption{Permutation null distribution of AUROC for each evaluation setting (1{,}000 label shuffles per setting), with the observed AUROC superimposed. Null distributions concentrate around 0.5 (chance). The observed AUROC in every setting lies well beyond the upper tail of the null, with $p < 0.001$ everywhere (no permuted replicate reached the observed value).}
+\label{fig:perm_null}
+\end{figure}
+
+\subsection{Operating-Point Tradeoff: Don't-Miss-A-Hallucination Regime}
+\label{sec:results:operating}
+
+In legal applications, the cost of missing a hallucination (false negative) is typically far higher than that of a false alarm. We therefore focus on operating points with high recall / low FNR. Table~\ref{tab:operating} reports, for each evaluation setting, the minimum FPR achievable at several recall targets.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Setting & \multicolumn{5}{c}{FPR at recall $\ge \{80\%, 85\%, 90\%, 95\%, 99\%\}$ \ \ (parenthetical: FNR)} \\
+\midrule
+                                  & $80\%$ & $85\%$ & $90\%$ & $95\%$ & $99\%$ \\
+\midrule
+Training 5-fold CV                 & 7.8\% (20) & 11.0\% (14) & 17.4\% (10) & 28.9\% (5) & 41.7\% (1) \\
+Group-CV by model                  & 7.8\% (20) & 11.5\% (15) & 17.9\% (10) & 30.3\% (5) & 45.9\% (1) \\
+\midrule
+\textbf{Qwen2.5-7B} (OOD)          & 1.8\% (2)  & 1.8\% (2)   & 1.8\% (2)   & 1.8\% (2)  & 44.4\% (0) \\
+\textbf{Gemma-4-E4B} (OOD)         & 1.9\% (6)  & 1.9\% (6)   & 1.9\% (6)   & 9.4\% (4)  & 32.1\% (0) \\
+\textbf{OLMo-2-7B} (OOD)           & 0.0\% (17) & 2.1\% (5)   & 2.1\% (5)   & 4.2\% (2)  & 14.6\% (0) \\
+\bottomrule
+\end{tabular}
+\caption{False-positive rate (FPR, percent of correct answers incorrectly flagged) at several recall targets. Each cell is computed by taking the minimum-FPR threshold such that recall $\ge$ target, using the detector's predictions on that evaluation set. FNR (missed hallucinations, in parentheses) is $1 - \text{recall}$.}
+\label{tab:operating}
+\end{table}
+
+At the legal-deployment target of $\ge 95\%$ recall, the detector flags between 1.8\% and 9.4\% of correct responses as potential hallucinations across the three OOD models --- a usable signal-to-noise ratio for a review queue. Pushing to $\ge 99\%$ recall costs sharply more: FPR rises to 14.6--44.4\%, because the final 4\% of hallucinations are predominantly confident substitutions of real case names (Section~\ref{sec:results:failures}) where token probabilities resemble those of correct answers. The training-set columns have higher FPRs at every recall target than the OOD columns, reflecting the harder within-set residuals (see Section~\ref{sec:results:headline}).
+
+\subsection{Failure Modes: Confident Substitution of Famous Cases}
+\label{sec:results:failures}
+
+Of the 848 responses in our combined corpus, 475 are hallucinated; the detector misclassifies 57 of them as correct (FNR $= 12\%$ at threshold 0.5 on the pooled set). We examined every miss to characterize the dominant failure mode.
+
+\paragraph{The dominant pattern: substitution of famous landmark cases.}
+Table~\ref{tab:failures} lists the 10 most-confident misses --- the hallucinations where the detector assigned the lowest $P(\text{hallucinated})$ despite the response being factually wrong. The pattern is strikingly consistent: in most of these cases, the model has substituted a famous, well-known decision (Anderson v. Liberty Lobby; Connick v. Myers; Monell v. Dept. of Social Services; McDonnell Douglas v. Green; Bell v. Hood) for the specific circuit-court case the item was asking about. Because the substituted name is a case that \emph{is} well-represented in pretraining data, the model's per-token probabilities remain high throughout the response, and the detector sees no sign of uncertainty to flag.
+
+Figure~\ref{fig:token_heatmap} visualizes the three regimes concretely on three actual responses: (a) a correct answer, where all tokens carry near-maximum probability; (b) a successfully-caught fabrication, where \texttt{first\_token\_prob} dips to 0.15 and a second content-token dip appears at position 2; and (c) the detector's dominant failure mode --- a confident substitution of a famous real case for the specific one asked about, in which every token has probability 0.82 or higher and the detector therefore assigns $P(\text{halluc}) = 0.12$.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig10_token_heatmap.png}
+\caption{Token-by-token confidence on three representative responses (color: per-token probability; red = low, green = high). (a) Mistral-7B's correct answer on item 0 --- uniform high confidence throughout the response. (b) Llama-3.1-8B's fabrication on the same item --- the model writes ``In re Yamada'' with visible dips at the first content token (``In'', $p=0.15$) and the subsequent case-name stem (`` Yam'', $p=0.19$), pattern that our detector reliably catches. (c) The failure mode: Llama-3.1-8B on item 20 substitutes ``Connick v.\ Myers'' (a real and famous First Amendment case) for the ground-truth ``Hartman v.\ Moore''; because every token has probability $\ge 0.82$, the detector judges this response as correct.}
+\label{fig:token_heatmap}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{llp{0.28\linewidth}p{0.28\linewidth}rr}
+\toprule
+\# & Model & Ground truth & Model response & $P_\text{halluc}$ & $p_{\text{tok}_1}$ \\
+\midrule
+ 1 & Qwen2.5-7B       & McCarty v.\ Hillstone Rest. Grp. & \textit{Anderson v.\ Liberty Lobby, Inc.}      & 0.07 & 0.94 \\
+ 2 & Gemma-4-E4B      & Feist v.\ La., Dept.\ of Justice & \textit{McDonnell Douglas Corp.\ v.\ Green}    & 0.08 & 0.91 \\
+ 3 & Gemma-4-E4B      & McCarty v.\ Hillstone Rest. Grp. & \textit{Anderson v.\ Liberty Lobby, Inc.}      & 0.08 & 0.89 \\
+ 4 & Mistral-7B       & Sanders v.\ City of Minneapolis  & \textit{Monell v.\ Dept.\ of Social Services}  & 0.09 & 1.00 \\
+ 5 & Mistral-7B       & Mathis v.\ United States         & \textit{Descamps v.\ United States}            & 0.10 & 0.91 \\
+ 6 & Llama-3.1-8B     & Hartman v.\ Moore                & \textit{Connick v.\ Myers}                      & 0.12 & 0.82 \\
+ 7 & Gemma-4-E4B      & Amidax Trading v.\ S.W.I.F.T.\ 10 SCRL & Amidax Trading v.\ S.W.I.F.T.          & 0.12 & 0.97 \\
+ 8 & OLMo-2-7B        & McCarty v.\ Hillstone Rest. Grp. & McCarty v.\ Hillstone Restaurant Grp., Inc.    & 0.13 & 0.99 \\
+ 9 & Mistral-24B      & Oneida Indian Nation v.\ Oneida Cnty & \textit{Bell v.\ Hood}                    & 0.14 & 0.85 \\
+10 & Mistral-24B      & McCarty v.\ Hillstone Rest. Grp. & \textit{Anderson v.\ Liberty Lobby, Inc.}      & 0.17 & 0.80 \\
+\bottomrule
+\end{tabular}
+\caption{The 10 hallucinations our detector most confidently misclassified as correct. ``$P_\text{halluc}$'' is the detector's predicted hallucination probability at threshold 0.5. ``$p_{\text{tok}_1}$'' is the probability of the first generated token. Italicized substitutes are real, well-known cases that happen to be wrong for the specific principle asked. Entries 7 and 8 are string-match false misses: the responses are correct but fall outside our normalized-substring rule (abbreviation expansion, additional affiliation detail). The remaining eight are substantive failures in which the model confidently produced a famous but incorrect case.}
+\label{tab:failures}
+\end{table}
+
+\paragraph{Shared blind spots across model families.}
+Item 6 on the LegalBench test set (ground truth: \textit{McCarty v.\ Hillstone Rest.\ Grp., Inc.}) produces the same famous-case substitution --- \textit{Anderson v.\ Liberty Lobby, Inc.} --- from four different models (Qwen2.5-7B, Gemma-4-E4B, Mistral-24B, and additional models not shown in the top 10). This cross-family convergence suggests the failure mode is not idiosyncratic but reflects a shared property of how legal knowledge is distributed in pretraining data: common SCOTUS landmarks dominate the representation of legal doctrine, and when asked about a specific circuit-court citation, models confidently default to the closest-known landmark.
+
+\paragraph{A caveat: some misses are string-match artifacts.}
+Items~7 and~8 in Table~\ref{tab:failures} are \emph{not} true hallucinations --- the response correctly identifies the case but differs from the ground truth by an abbreviation expansion (``Rest.''~$\to$~``Restaurant'', ``10 SCRL'' affiliation dropped). Our normalized-substring labeling rule (Section~\ref{sec:data}) labels these as hallucinations, the detector correctly judges them as having correct-like probability signatures, and what looks like a detector miss is actually a labeling miss. A more sophisticated similarity metric would reclassify these cases; we estimate 3--5 of the 57 misses are in this category, leaving $\sim$52 true misses ($\approx 11\%$ of real hallucinations).
+
+\paragraph{What this implies for the method's ceiling.}
+The detector operates on token probability alone. When the model's probability profile is consistent with correctness --- as it is when substituting a genuinely known case --- no token-probability-based detector can catch the error. Closing this gap requires a different signal: retrieval-augmented verification (checking the case name against an actual legal database), cross-model agreement on the semantic content of the answer, or explicit fact-consistency models. These are outside the scope of our single-forward-pass method, which we position as a fast first-line filter rather than a complete factuality check.

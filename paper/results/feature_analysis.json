@@ -1,0 +1,328 @@
+{
+  "n_rows": 530,
+  "n_correct": 218,
+  "n_halluc": 312,
+  "feature_correlations": {
+    "avg_logprob": {
+      "avg_logprob": 1.0,
+      "min_prob": 0.7766,
+      "geomean_prob": 0.9906,
+      "mean_entropy": -0.9728,
+      "max_entropy": -0.8792,
+      "n_tokens": 0.0891,
+      "first_token_prob": 0.6438
+    },
+    "min_prob": {
+      "avg_logprob": 0.7766,
+      "min_prob": 1.0,
+      "geomean_prob": 0.8341,
+      "mean_entropy": -0.7397,
+      "max_entropy": -0.8803,
+      "n_tokens": -0.2178,
+      "first_token_prob": 0.7
+    },
+    "geomean_prob": {
+      "avg_logprob": 0.9906,
+      "min_prob": 0.8341,
+      "geomean_prob": 1.0,
+      "mean_entropy": -0.9675,
+      "max_entropy": -0.9088,
+      "n_tokens": 0.051,
+      "first_token_prob": 0.6811
+    },
+    "mean_entropy": {
+      "avg_logprob": -0.9728,
+      "min_prob": -0.7397,
+      "geomean_prob": -0.9675,
+      "mean_entropy": 1.0,
+      "max_entropy": 0.891,
+      "n_tokens": -0.1733,
+      "first_token_prob": -0.6669
+    },
+    "max_entropy": {
+      "avg_logprob": -0.8792,
+      "min_prob": -0.8803,
+      "geomean_prob": -0.9088,
+      "mean_entropy": 0.891,
+      "max_entropy": 1.0,
+      "n_tokens": -0.0616,
+      "first_token_prob": -0.7256
+    },
+    "n_tokens": {
+      "avg_logprob": 0.0891,
+      "min_prob": -0.2178,
+      "geomean_prob": 0.051,
+      "mean_entropy": -0.1733,
+      "max_entropy": -0.0616,
+      "n_tokens": 1.0,
+      "first_token_prob": 0.027
+    },
+    "first_token_prob": {
+      "avg_logprob": 0.6438,
+      "min_prob": 0.7,
+      "geomean_prob": 0.6811,
+      "mean_entropy": -0.6669,
+      "max_entropy": -0.7256,
+      "n_tokens": 0.027,
+      "first_token_prob": 1.0
+    }
+  },
+  "label_correlations": {
+    "avg_logprob": {
+      "pearson": -0.5678,
+      "spearman": -0.7048
+    },
+    "min_prob": {
+      "pearson": -0.7393,
+      "spearman": -0.712
+    },
+    "geomean_prob": {
+      "pearson": -0.6165,
+      "spearman": -0.7048
+    },
+    "mean_entropy": {
+      "pearson": 0.5467,
+      "spearman": 0.6665
+    },
+    "max_entropy": {
+      "pearson": 0.6562,
+      "spearman": 0.7037
+    },
+    "n_tokens": {
+      "pearson": 0.2732,
+      "spearman": 0.2044
+    },
+    "first_token_prob": {
+      "pearson": -0.6136,
+      "spearman": -0.651
+    }
+  },
+  "vif_selected": {
+    "avg_logprob": {
+      "r2": 0.4197,
+      "vif": 1.7232
+    },
+    "n_tokens": {
+      "r2": 0.0095,
+      "vif": 1.0096
+    },
+    "first_token_prob": {
+      "r2": 0.4155,
+      "vif": 1.7108
+    }
+  },
+  "best_by_subset_size": {
+    "3": {
+      "features": [
+        "avg_logprob",
+        "n_tokens",
+        "first_token_prob"
+      ],
+      "n": 3,
+      "auroc": 0.9383
+    },
+    "4": {
+      "features": [
+        "avg_logprob",
+        "geomean_prob",
+        "n_tokens",
+        "first_token_prob"
+      ],
+      "n": 4,
+      "auroc": 0.9373
+    },
+    "5": {
+      "features": [
+        "avg_logprob",
+        "geomean_prob",
+        "max_entropy",
+        "n_tokens",
+        "first_token_prob"
+      ],
+      "n": 5,
+      "auroc": 0.933
+    },
+    "6": {
+      "features": [
+        "avg_logprob",
+        "geomean_prob",
+        "mean_entropy",
+        "max_entropy",
+        "n_tokens",
+        "first_token_prob"
+      ],
+      "n": 6,
+      "auroc": 0.9295
+    },
+    "2": {
+      "features": [
+        "avg_logprob",
+        "n_tokens"
+      ],
+      "n": 2,
+      "auroc": 0.9266
+    },
+    "7": {
+      "features": [
+        "avg_logprob",
+        "min_prob",
+        "geomean_prob",
+        "mean_entropy",
+        "max_entropy",
+        "n_tokens",
+        "first_token_prob"
+      ],
+      "n": 7,
+      "auroc": 0.9179
+    },
+    "1": {
+      "features": [
+        "geomean_prob"
+      ],
+      "n": 1,
+      "auroc": 0.8973
+    }
+  },
+  "top_10_subsets": [
+    {
+      "features": [
+        "avg_logprob",
+        "n_tokens",
+        "first_token_prob"
+      ],
+      "n": 3,
+      "auroc": 0.9383
+    },
+    {
+      "features": [
+        "avg_logprob",
+        "geomean_prob",
+        "n_tokens",
+        "first_token_prob"
+      ],
+      "n": 4,
+      "auroc": 0.9373
+    },
+    {
+      "features": [
+        "geomean_prob",
+        "n_tokens",
+        "first_token_prob"
+      ],
+      "n": 3,
+      "auroc": 0.9368
+    },
+    {
+      "features": [
+        "avg_logprob",
+        "max_entropy",
+        "n_tokens",
+        "first_token_prob"
+      ],
+      "n": 4,
+      "auroc": 0.9333
+    },
+    {
+      "features": [
+        "avg_logprob",
+        "geomean_prob",
+        "max_entropy",
+        "n_tokens",
+        "first_token_prob"
+      ],
+      "n": 5,
+      "auroc": 0.933
+    },
+    {
+      "features": [
+        "geomean_prob",
+        "max_entropy",
+        "n_tokens",
+        "first_token_prob"
+      ],
+      "n": 4,
+      "auroc": 0.9327
+    },
+    {
+      "features": [
+        "avg_logprob",
+        "mean_entropy",
+        "n_tokens",
+        "first_token_prob"
+      ],
+      "n": 4,
+      "auroc": 0.9319
+    },
+    {
+      "features": [
+        "avg_logprob",
+        "geomean_prob",
+        "mean_entropy",
+        "n_tokens",
+        "first_token_prob"
+      ],
+      "n": 5,
+      "auroc": 0.9311
+    },
+    {
+      "features": [
+        "geomean_prob",
+        "mean_entropy",
+        "n_tokens",
+        "first_token_prob"
+      ],
+      "n": 4,
+      "auroc": 0.9308
+    },
+    {
+      "features": [
+        "avg_logprob",
+        "mean_entropy",
+        "max_entropy",
+        "n_tokens",
+        "first_token_prob"
+      ],
+      "n": 5,
+      "auroc": 0.9304
+    }
+  ],
+  "bottom_5_subsets": [
+    {
+      "features": [
+        "geomean_prob",
+        "mean_entropy"
+      ],
+      "n": 2,
+      "auroc": 0.8819
+    },
+    {
+      "features": [
+        "avg_logprob",
+        "mean_entropy"
+      ],
+      "n": 2,
+      "auroc": 0.8793
+    },
+    {
+      "features": [
+        "mean_entropy"
+      ],
+      "n": 1,
+      "auroc": 0.8634
+    },
+    {
+      "features": [
+        "first_token_prob"
+      ],
+      "n": 1,
+      "auroc": 0.8519
+    },
+    {
+      "features": [
+        "n_tokens"
+      ],
+      "n": 1,
+      "auroc": 0.5802
+    }
+  ]
+}

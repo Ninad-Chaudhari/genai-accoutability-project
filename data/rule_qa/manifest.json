@@ -1,0 +1,15 @@
+{
+  "name": "rule_qa",
+  "hf_id": "nguha/legalbench",
+  "config": "rule_qa",
+  "split": "test",
+  "n_items": 50,
+  "fields": [
+    "index",
+    "text",
+    "answer",
+    "doctrine"
+  ],
+  "fetched_at": "2026-04-20T00:13:14.566250Z",
+  "items_file": "items.jsonl"
+}
